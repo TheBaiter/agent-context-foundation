@@ -9,7 +9,7 @@ description: Use for repository coding, debugging, review, testing, refactors, a
 
 ## 1. Read and establish scope
 
-- Confirm the intended repository, requested outcome and current authorized project objective before changing anything. Read effective root/scoped `AGENTS.md`, then the project's `Agent/README.md`, `Agent/INDEX.md` or existing equivalents. Follow the selected domain's actual routes, including its error index and pending queue; compatibility pointers are not write targets. Open only relevant details.
+- Confirm the intended repository, requested outcome and current authorized project objective before changing anything. Read effective root/scoped `AGENTS.md`, then the project's `Agent/README.md`, `Agent/INDEX.md` or existing equivalents. Follow the selected domain's actual routes, including its error index and `pending/INDEX.md` (or routed equivalent); compatibility pointers are not write targets. Open only relevant pending files, never the entire directory.
 - For the first writable task, establish a missing root `AGENTS.md` bridge using `references/templates/codex-customization.md`. Merge only missing rules, preserve scoped/generated instructions, and create only minimal `Agent/README.md` and `Agent/INDEX.md` if no equivalent exists. This skill repository's own AGENTS.md does not apply to consumers.
 - Resolve contradictions against current authorized requirements, not historical issues. If the objective changed, reconcile affected pending work: retain necessary checks, retire superseded work with its decision/evidence anchor, and do not call retirement a verified fix.
 - Read an issue only if named, needed for a real dependency/contradiction, or relevant to a confirmed error. Never preload entire issue lists, histories or unrelated modules. Use `references/task-boundaries.md` for material cross-mode risks; distinguish app login, external authorization, permitted operations and persistence.
@@ -23,7 +23,7 @@ For agent-context maintenance, correct the actual source of conflicting, stale, 
 
 ## 3. Learn during work
 
-On a meaningful mistake, including a user-discovered correction, immediately update the active project's routed `PENDING.md` (create it only when needed). Use one short entry per cause: symptom/evidence, cause if known, status, owner/task, last review and next concrete check. Update a matching entry instead of appending the same error or blocker. Skip harmless transient retries; never store secrets or raw logs. Continue safe work.
+On a meaningful mistake, including a user-discovered correction, immediately create or update one short Markdown file per cause in the active domain's `pending/` folder and one line in `pending/INDEX.md`. **Every pending requires a verified link to a real owning issue**: reuse a matching issue or create one when authorized, never invent a number. Record symptom/evidence, cause if known, status, owner, last review and next concrete check. If issue access or safe publication is blocked, preserve a private task note outside the formal pending queue and report the traceability blocker; link it before promotion. Skip harmless retries and never publish private details. See `references/modules/error-memory.md` for the layout.
 
 If a documented mistake recurs, check whether the earlier prevention was loaded, correct, and actually applied. Improve the existing rule or regression test rather than adding a duplicate lesson. Escalate a repeated mechanical failure to a tool only when justified by evidence.
 
@@ -38,18 +38,18 @@ If a documented mistake recurs, check whether the earlier prevention was loaded,
 
 ## 5. Close error memory before delivery
 
-Read the active pending queue again. Review all entries from this task and up to five relevant or oldest actionable inherited entries when backlog exists. For an explicit memory audit reconcile the entire applicable queue, in batches if necessary.
+Read the active pending index again; open only selected files. Review all entries from this task and up to five relevant or oldest actionable inherited entries when backlog exists. For an explicit memory audit reconcile the entire applicable queue, in batches if necessary.
 
 For each reviewed entry:
 
-- **Verified:** preserve reusable prevention in the routed error index/case, link actual task/issue/test evidence, then remove the entry from PENDING.
+- **Verified:** preserve reusable prevention in the routed error index/case, link actual task/issue/test evidence, then remove the resolved file and its pending index row.
 - **Duplicate:** merge into the canonical cause without losing unresolved evidence.
 - **Superseded:** preserve the scope decision and historical anchor, then retire the obsolete work without calling it fixed.
-- **Open or blocked:** keep one concise note with the exact next check, evidence, owner and review date. Move long-running independent work to its existing issue/task with a short pointer only if needed.
+- **Open or blocked:** keep one concise file with the exact next check, evidence, issue link, owner and review date. Keep task history in its issue.
 
 Never leave a resolved entry active merely as history. Never discard unverified work to meet a size target. Do not create an issue for every transient failure or fail unrelated work because a historical check is blocked. See `references/modules/error-memory.md` for details.
 
-Before delivery, read back any memory changes and confirm that prevention, open checks and links are actually persisted. Report the actual change, observed tests, memory entries consolidated or still pending, and blockers. A promise to remember is not a persisted lesson.
+Before delivery, read back memory changes; verify affected pending files and index rows match, each links a real issue, and prevention is persisted. Do not close a shared issue while any of its required checks remain open. Report the actual change, observed tests, memory entries consolidated or still pending, and blockers. A promise to remember is not a persisted lesson.
 
 ## Optional references
 
