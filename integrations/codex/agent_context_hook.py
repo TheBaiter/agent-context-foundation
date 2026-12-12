@@ -60,8 +60,8 @@ def context(root: Path) -> str:
     base = (
         "Agent Context Foundation (Codex lifecycle hook): Read the project's "
         "AGENTS.md and Agent/README.md + Agent/INDEX.md before repository work. "
-        "Follow the selected domain error-memory index and pending/INDEX.md (or "
-        "routed equivalent); open relevant files only. On meaningful errors, including "
+        "Follow the project route to Agent/error-memory/ or its selected domain "
+        "equivalent and pending/INDEX.md; open relevant files only. On meaningful errors, including "
         "user corrections, update one pending file linked to a real owning issue; "
         "keep working safely. "
         "At closeout review, verify and consolidate lessons. Do not pretend the "
