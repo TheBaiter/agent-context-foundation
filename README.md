@@ -158,7 +158,7 @@ The desired memory is **stored within each project**, not inside a model's chat.
 
 - **Startup:** root/scoped `AGENTS.md` routes to `Agent/README.md` and `Agent/INDEX.md`; briefly skim the compact `Agent/error-memory/INDEX.md` and any unresolved `PENDING.md` once. Do not load entire case histories.
 - **During work:** when a meaningful mistake appears, including a correction pointed out by the user, append a short note to `Agent/error-memory/PENDING.md` with task/area, symptom, evidence and next action. Continue safe implementation; do not file a ticket for every incidental error.
-- **Closeout:** review all of this task's pending errors, group duplicates, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Keep unverified items pending and disclose gaps; no empty verbal promise of memory.
+- **Closeout:** review all of this task's pending errors, group duplicates, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Remove resolved entries after preserving useful evidence; retain only genuinely unresolved checks with status, owner/task, last review and next check. Triage a bounded batch of stale inherited entries when the ledger grows; explicit memory maintenance reconciles the whole ledger. Disclose gaps; no empty verbal promise of memory.
 - **Cross-session:** a new model/agent reads the project's files. Gitignored files persist only in the same workspace; shared memory requires commit/push or equivalent synchronization.
 
 See `references/modules/error-memory.md` for exact lifecycle and privacy limits.
