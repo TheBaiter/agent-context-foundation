@@ -19,7 +19,8 @@ class HookTests(unittest.TestCase):
     def setUp(self):
         workspace = PROJECT / '.agent-temp'
         workspace.mkdir(exist_ok=True)
-        self.root = Path(tempfile.mkdtemp(prefix='acf-hook-test-', dir=workspace))
+        self.fixture = tempfile.TemporaryDirectory(prefix='acf-hook-test-', dir=workspace)
+        self.root = Path(self.fixture.name)
         (self.root / 'Agent').mkdir()
         (self.root / 'Agent' / 'INDEX.md').write_text('# Index\n', encoding='utf-8')
         (self.root / 'AGENTS.md').write_text('# Repo rules\n', encoding='utf-8')
@@ -29,7 +30,7 @@ class HookTests(unittest.TestCase):
         self.event = {'cwd': str(self.root), 'session_id': 'session-1', 'turn_id': 'turn-1', 'permission_mode': 'default'}
 
     def tearDown(self):
-        shutil.rmtree(self.root)
+        self.fixture.cleanup()  # Git objects can be read-only on Windows.
         try:
             self.root.parent.rmdir()
         except OSError:
@@ -37,6 +38,15 @@ class HookTests(unittest.TestCase):
 
     def invoke(self, event, **kw):
         return acf.run({**self.event, 'hook_event_name': event, **kw})
+
+    def test_operation_routing_survives_handoff(self):
+        for event in ('SessionStart', 'SubagentStart', 'UserPromptSubmit'):
+            with self.subTest(event=event):
+                message = self.invoke(event)['hookSpecificOutput']['additionalContext']
+                self.assertIn('including writes and handoffs', message)
+                self.assertIn('without automatically loading engineering', message)
+                self.assertIn('only when authorized', message)
+                self.assertEqual((self.root / '.agent-temp').exists(), event == 'UserPromptSubmit')
 
     def test_start_injects_project_routes_without_writing(self):
         value = self.invoke('SessionStart')

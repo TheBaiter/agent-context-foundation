@@ -261,7 +261,7 @@ Those rules belong to the repository or to an evidence-backed project-rules modu
 
 ## Manual invocation
 
-The canonical skill name is `$agent-context-foundation`. Explicit invocation remains available when implicit matching misses; the persistent bridge is the primary way to request it on every repository task.
+The canonical skill name is `$agent-context-foundation`. Explicit invocation remains available when implicit matching misses; the persistent bridge is the primary way to request it on every engineering task. Routine tool use follows the selected operational route, including writes and handoffs.
 
 ## Self-Audit
 

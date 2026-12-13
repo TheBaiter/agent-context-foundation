@@ -31,6 +31,8 @@ def project_root(cwd: object) -> Path | None:
     for candidate in (current, *current.parents):
         if (candidate / "AGENTS.md").is_file() and (candidate / "Agent" / "INDEX.md").is_file():
             return candidate
+        if (candidate / ".git").exists():  # Do not inherit a parent repository.
+            break
     return None
 
 
@@ -101,7 +103,9 @@ def marker_path(root: Path, data: dict) -> Path | None:
 def context(root: Path) -> str:
     base = (
         "Agent Context Foundation (Codex lifecycle hook): Read the project's "
-        "AGENTS.md and Agent/README.md + Agent/INDEX.md before repository work. "
+        "AGENTS.md and its router (Agent/README.md + Agent/INDEX.md or equivalents). "
+        "Choose by action. Routine tool use, including writes and handoffs, follows "
+        "its domain without automatically loading engineering guidance. "
         "Read matching required owners before actions; re-route and re-read changed "
         "instructions before affected actions. Skip only unrelated routes. "
         "Use Agent/error-memory/ or its domain equivalent and pending/INDEX.md only "
