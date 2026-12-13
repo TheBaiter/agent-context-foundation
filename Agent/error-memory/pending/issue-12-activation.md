@@ -3,27 +3,22 @@
 - Issue: [#12](https://github.com/TheBaiter/agent-context-foundation/issues/12)
 - Status: blocked
 - Owner: #12 / local agent operator
-- Last reviewed: 2026-12-12
-- Blocker: fresh installed-agent session unavailable.
+- Last reviewed: 2026-12-13
+- Blocker: fresh installed-agent session unavailable; static self-review found unresolved hook and routing defects.
+
+## Required next checks
+
+- Fresh host: implicit activation, standing restrictions when selection fails, task/stage-required reads before side effects, scope changes, missing-route blocking and lightweight trivial tasks. Inspect actual read traces and action order, including negative controls.
+- Context maintenance: preserve obligation mapping; verify duplicate prevention, necessary growth, near-budget and routine-task cases. Re-read changed governing instructions before affected actions.
+- Memory lifecycle: verify user-correction capture, recurring-error reuse, domain routing, scope-change retirement, backlog exclusion, related-check grouping, cross-session retrieval and bounded/evidence-preserving closeout.
+- Read-only domains: reconcile bridge, module and hook guidance; verify no shared engineering memory reads/writes for ordinary operations. Test ordinary-operation skill exclusion separately from engineering boundary reviews.
+- Optional Codex hook: test dirty-to-dirty Git-visible edits, malformed markers, workspace containment, legacy routing and Windows/Codex execution. The hook remains advisory; no private content collection.
+- Check installed versions and package parity before synchronizing an authorized downstream pilot. Do not propagate automatically.
 
 ## Evidence
 
-standing bridges/package parity previously checked in three consumer repositories; optional Codex hook pilot had 11 passing Python tests. Main 145c9664b24c4263cda68271fb605fcf59c1dec1 simplifies the skill to five steps, with 15 reference targets and 13 static readback checks verified. User rejected unnecessary manager/CLI architecture; keep Markdown and existing optional hooks. No agent behavior test or local installation update claimed.
+- [Static self-review and concrete defects](https://github.com/TheBaiter/agent-context-foundation/issues/12#issuecomment-7666424541).
+- [Full prior evidence and historical anchors](https://github.com/TheBaiter/agent-context-foundation/blob/de1669df3ec22d0d797792b40f172ff51cef076f/Agent/error-memory/pending/issue-12-activation.md).
+- [Previous ledger](https://github.com/TheBaiter/agent-context-foundation/blob/88dfada15af278704b4717db9db197106a2b145c/Agent/error-memory/PENDING.md).
 
-Historical records: [previous ledger](https://github.com/TheBaiter/agent-context-foundation/blob/88dfada15af278704b4717db9db197106a2b145c/Agent/error-memory/PENDING.md).
-
-Migration evidence (2026-12-12): main 69dd4cf02532ad0981b7a519c57849213b2085b1, 14 static read-back checks passed, including actual issue link and preservation of previous evidence. All 12 Python hook tests passed against exact remote Git blobs (hook, test and config verified with git hash-object); added folder/legacy routing regression. Local GitHub checkout unavailable due to DNS; isolated project copy removed. This does not establish actual Codex activation or Windows hook behavior.
-
-Downstream correction: [Radar DOC004](https://github.com/TheBaiter/radar-laboral/blob/1e97cecdef0703f75db2b9adf56427a0701679c1/Agent/development/error-memory/errors/documentation-errors.md) shows that the folder migration preserved planned implementation and fragmented acceptance checks (five active records reduced to two). Cause: classification was missing before capture/migration. The source rule is corrected; actual agent behavior is not yet verified. Reuse #12 rather than add a separate pending for the same host acceptance.
-
-Downstream instruction-growth finding (2026-12-13): [Radar's standing instructions](https://github.com/TheBaiter/radar-laboral/blob/e7300e5f1dd4783525de44ac8779384afec47077/AGENTS.md) reached 44049 UTF-8 bytes. The user identified that specialized rules should be mandatory when applicable, not optional or all preloaded. Foundation previously recommended compact routes without an explicit standing baseline and semantic migration gate. Updated existing foundation/migration modules and templates; retain old obligations until mapped, verify required stage routing and total default read. No downstream publication or runtime activation claimed; reuse this existing host acceptance check.
-
-Growth-control follow-up (2026-12-13): repeated instruction expansion was not subject to a bounded pre-addition/closeout budget check. Require existing-owner replacement, evidence for new files, affected default-read/file-count comparison and justified growth. Review near the known host limit; retain all standing obligations. Actual agent compliance remains unverified.
-
-Mandatory-read refinement (2026-12-13): the downstream audit found a full fresh-search route of 170,176 UTF-8 bytes and contradictory operational error-memory duties. The standing bridge now groups ten mandatory rules; route applicability never permits skipping a required read; human README is conditional unless explicitly required. Add real read-trace and read-only domain scenarios to the existing fresh-host check. See [Radar #41](https://github.com/TheBaiter/radar-laboral/issues/41#issuecomment-7666273607). Runtime compliance remains unverified.
-
-Compaction follow-up: the first priority clarification increased SKILL.md rather than reducing default context. Consolidate duplicate growth, capture and closeout procedure into existing foundation/migration/error-memory owners, with explicit read-before-action triggers. Keep standing minimum, pending index review, bounded/full audit, real issue links, privacy and verification obligations; no new owner. Compare actual route bytes, not only the shortened skill. Fresh-host acceptance is still blocked.
-
-## Next check
-
-in a fresh authorized local host, verify implicit activation, standing restrictions even when selection fails, task/stage-required reads before side effects, scope changes, missing-route blocking, lightweight trivial tasks, safe compaction mapping, bounded growth review (duplicate prevention, necessary growth, near-budget and routine-task cases) and user-correction capture, recurring-error reuse, domain routing, scope-change retirement, backlog-only exclusion, grouping related acceptance checks without losing criteria, cross-session retrieval and evidence-preserving bounded closeout. Verify optional hook execution separately on Windows/Codex; hook change detection remains advisory. Check installed versions before syncing a chosen pilot; do not propagate automatically. Keep genuine unresolved downstream verification with its owner, not as evidence of a passing run.
+Prior hook unit checks and static validation are recorded in the historical evidence; they do not prove actual agent activation or current runtime correctness. No fresh-host evaluation or independent review has been performed. Keep pending until all applicable checks are verified; retain downstream verification with its owner.
