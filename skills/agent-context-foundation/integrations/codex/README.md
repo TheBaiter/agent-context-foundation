@@ -6,7 +6,7 @@ Official Codex documentation: https://learn.chatgpt.com/docs/hooks
 
 ## Pilot in this skill's own repository
 
-A source-controlled `.codex/hooks.json` points directly to `integrations/codex/agent_context_hook.py` for **this repository only**. It is an opt-in local pilot: Codex still requires trust review via `/hooks` and a trusted project configuration before running it. No global hook configuration or other project was changed. If your host does not support command hooks, this file does not execute.
+A source-controlled `.codex/hooks.json` points directly to `skills/agent-context-foundation/integrations/codex/agent_context_hook.py` for **this repository only**. It is an opt-in local pilot: Codex still requires trust review via `/hooks` and a trusted project configuration before running it. No global hook configuration or other project was changed. If your host does not support command hooks, this file does not execute.
 
 ## Install in one trusted test repository
 
@@ -28,10 +28,10 @@ A source-controlled `.codex/hooks.json` points directly to `integrations/codex/a
 
 ## Unit tests
 
-From this skill repository's root, run:
+These tests live outside the installed package. From the source repository's root, run:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s integrations/codex/tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
 The unit tests use isolated repositories inside the project's `.agent-temp/` workspace and remove them after execution. The suite covers repeated tracked/untracked/staged edits, same-size edits, ignored private paths, nested-project isolation, conditional read-only reminders, malformed markers, symlink/hardlink markers, snapshot limits and existing lifecycle behavior. They do not emulate Codex itself or test Windows PowerShell.

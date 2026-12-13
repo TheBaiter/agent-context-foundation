@@ -12,11 +12,13 @@ Its job is not to impose one universal agent workflow. Its job is to help agents
 
 - **Standing guidance:** Codex reads effective global/repository `AGENTS.md` instructions. Keep the minimum mandatory scope, safety, privacy, project policy, routing, verification and closeout gates there. **Each target coding repository needs its own root `AGENTS.md` bridge** (or an already effective equivalent), in addition to the skill repository's own file. This is where the short mandatory baseline belongs.
 - **On-demand skill:** Codex initially sees skill name/description and may select the full `SKILL.md` for matching tasks. A positive `allow_implicit_invocation` flag permits selection; it does not itself start or force the skill. `agents/openai.yaml` is launcher metadata, not a startup hook.
-- **Optional host hooks:** [Codex adapter](integrations/codex/README.md) can inject minimal project routing on lifecycle events and request one extra closeout review after repository changes, if installed and trusted. Hooks improve execution reliability but do not prove agent reasoning or test outcomes. Different agent hosts require different integrations.
+- **Optional host hooks:** [Codex adapter](skills/agent-context-foundation/integrations/codex/README.md) can inject minimal project routing on lifecycle events and request one extra closeout review after repository changes, if installed and trusted. Hooks improve execution reliability but do not prove agent reasoning or test outcomes. Different agent hosts require different integrations.
 
 The updated description now matches normal tasks such as `fix the bug`, `implement this feature`, `refactor` and `review this code`, without requiring a literal skill mention. Installing only in one repository does **not** expose the skill in every other repository.
 
 ### Codex installation and update
+
+The skill is now published from `skills/agent-context-foundation/SKILL.md`. Existing installations must be refreshed with the supported skill manager. If an older lock still targets the former root SKILL.md, re-add this named skill rather than editing its lock hash manually; verify that the installed package contains no development files.
 
 ```bash
 # Make this skill visible in Codex across repositories
@@ -32,7 +34,7 @@ npx skills add TheBaiter/agent-context-foundation -a codex
 npx skills update agent-context-foundation -p
 ```
 
-Merge the short [Codex standing bridge](references/templates/codex-customization.md) into the existing `~/.codex/AGENTS.md` or the target repository `AGENTS.md`, without replacing other rules or an effective `AGENTS.override.md`. A global file affects Codex sessions on that machine; a repository file affects that project. Use a **new session** to check that both the standing instructions and the updated skill are visible. A GitHub update alone does not update any user's installation.
+Merge the short [Codex standing bridge](skills/agent-context-foundation/references/templates/codex-customization.md) into the existing `~/.codex/AGENTS.md` or the target repository `AGENTS.md`, without replacing other rules or an effective `AGENTS.override.md`. A global file affects Codex sessions on that machine; a repository file affects that project. Use a **new session** to check that both the standing instructions and the updated skill are visible. A GitHub update alone does not update any user's installation.
 
 For other coding agents, use their supported persistent-instruction files and skill installation scope; behavior varies by host. **No skill text alone can guarantee implicit activation in every agent.**
 
@@ -41,10 +43,10 @@ For other coding agents, use their supported persistent-instruction files and sk
 - `AGENTS.md`: startup instructions recognized by Codex (root/scoped or global).
 - `Agent/README.md` and `Agent/INDEX.md`: concise project-specific entry and required task/stage routing (or existing equivalents); detailed rules live at their owners.
 - `Agent/error-memory/INDEX.md`: short pointers to verified agent mistakes, with the issue as owner of detail.
-- `agents/openai.yaml` in **this skill repo**: optional skill UI metadata, not your project's instruction folder.
+- `skills/agent-context-foundation/agents/openai.yaml` in **this skill repo**: optional skill UI metadata, not your project's instruction folder.
 - `.agents/skills/`: one recognized repository-level skill installation location.
 
-**Bootstrap for writable target repositories:** check root `AGENTS.md` first. If missing, create it with the [standing bridge](references/templates/codex-customization.md). If present, merge only the missing bridge without deleting local rules or generated sections. Make it route to `Agent/README.md` and `Agent/INDEX.md` or an established equivalent. If the project has neither of those nor an equivalent, create the minimal two files. `AGENTS.md` is a file in the project root; `Agent/` is a folder for project context. This initialization is part of the **first writable engineering task**, not merely optional documentation work. If the agent cannot write, report the blocker and don't claim it was installed. Do not scan every issue/history just to bootstrap.
+**Bootstrap for writable target repositories:** check root `AGENTS.md` first. If missing, create it with the [standing bridge](skills/agent-context-foundation/references/templates/codex-customization.md). If present, merge only the missing bridge without deleting local rules or generated sections. Make it route to `Agent/README.md` and `Agent/INDEX.md` or an established equivalent. If the project has neither of those nor an equivalent, create the minimal two files. `AGENTS.md` is a file in the project root; `Agent/` is a folder for project context. This initialization is part of the **first writable engineering task**, not merely optional documentation work. If the agent cannot write, report the blocker and don't claim it was installed. Do not scan every issue/history just to bootstrap.
 
 ### Smallest complete change and Ponytail
 
@@ -100,7 +102,7 @@ When the skill applies, its relevant rules are meant to be executed.
 
 A route is conditional, not optional: once the task or stage matches, read its complete required owner or precise section before acting and apply its rules. Never skip a matching read for context pressure; re-read changed governing instructions before affected actions. Honor full-file requirements and authorized read-only domain exclusions. Use the ten-rule standing bridge as a starting point, preserve actual project restrictions, and inspect real read traces in fresh-host evaluations. Re-evaluate at task/scope changes and closeout; do not read unrelated modules. Missing mandatory guidance blocks the affected action. Keep global safety and authorization gates in the standing file, even if skill selection fails.
 
-For compaction, [the migration module](references/modules/migration.md) requires an old-to-new obligation map, preserved conditions/exceptions and mandatory read triggers, verified references and effective host/default-read budget. Do not retire unresolved rules or shrink for a numerical target. Use existing owners, not a fixed folder per stage.
+For compaction, [the migration module](skills/agent-context-foundation/references/modules/migration.md) requires an old-to-new obligation map, preserved conditions/exceptions and mandatory read triggers, verified references and effective host/default-read budget. Do not retire unresolved rules or shrink for a numerical target. Use existing owners, not a fixed folder per stage.
 
 The agent should not turn executable rules into "recommendations" or "things to consider" when it has authority to apply them directly. Recommendations are reserved for genuinely optional improvements or real user/project decision boundaries.
 
@@ -114,7 +116,7 @@ This skill tries to prevent that.
 
 A supported capability is not automatically generated. A module exists only when repository evidence shows that it reduces future risk, confusion, or rediscovery.
 
-The correct result may be no documentation change. When editing instructions, apply the [growth review](references/modules/foundation.md): update existing owners, avoid duplicate files, measure the affected default read and file count, justify growth, and review at 75% of a known effective standing limit. This is a review trigger, not a hard size cap or a reason to discard obligations.
+The correct result may be no documentation change. When editing instructions, apply the [growth review](skills/agent-context-foundation/references/modules/foundation.md): update existing owners, avoid duplicate files, measure the affected default read and file count, justify growth, and review at 75% of a known effective standing limit. This is a review trigger, not a hard size cap or a reason to discard obligations.
 
 ## Minimum Foundation
 
@@ -163,7 +165,7 @@ The desired memory is **stored within each project**, not inside a model's chat.
 - **Closeout:** review all of this task's pending errors, group duplicates and related checks, remove backlog-only copies once the owning issue preserves the work, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Remove resolved files and index rows after preserving useful evidence; retain only genuinely unresolved checks with status, issue link, owner, last review and next check. Legacy PENDING.md can be a short compatibility pointer after migration. Triage a bounded batch of stale inherited entries when the ledger grows; explicit memory maintenance reconciles the whole ledger. Disclose gaps; no empty verbal promise of memory.
 - **Cross-session:** a new model/agent reads the project's files. Gitignored files persist only in the same workspace; shared memory requires commit/push or equivalent synchronization.
 
-See `references/modules/error-memory.md` for exact lifecycle and privacy limits.
+See [the error-memory module](skills/agent-context-foundation/references/modules/error-memory.md) for exact lifecycle and privacy limits.
 
 ### Diagnose missing activation
 
@@ -176,40 +178,26 @@ A remote Git commit does not update local Codex installations or already vendore
 ## Repository Architecture
 
 ```text
-SKILL.md
-agents/
-  openai.yaml
-
-references/
-  foundation-principles.md
-  task-traceability.md
-  task-boundaries.md
-
-  modules/
-    foundation.md
-    project-map.md
-    error-memory.md
-    tools.md
-    summaries.md
-    planning.md
-    project-rules.md
-    checklists.md
-    migration.md
-    codex-customization.md
-    temporary-workspace.md
-
-  templates/
-    base-readme.md
-    base-index.md
-    project-map.md
-    error-memory-readme.md
-    error-memory-index.md
-    error-case.md
-    planning.md
-    project-rules.md
-    checklists-index.md
-    codex-customization.md
+AGENTS.md                         # development instructions for this repo
+Agent/                            # development memory and routing
+.codex/                           # optional local development pilot
+README.md                         # repository documentation
+evals/                            # agent activation scenarios
+tests/                            # adapter unit tests
+skills/
+  agent-context-foundation/       # sole distributable package
+    SKILL.md
+    agents/openai.yaml
+    references/
+      foundation-principles.md
+      task-traceability.md
+      task-boundaries.md
+      modules/
+      templates/
+    integrations/codex/          # optional adapter and example configuration
 ```
+
+The skill manager installs the contents of `skills/agent-context-foundation/`, not this repository's development context. Internal skill reference paths are relative to that package. The root README, AGENTS.md, Agent/, .codex/, evals/ and tests/ are not part of the distribution. Do not create another SKILL.md at the repository root.
 
 ## Progressive Loading
 

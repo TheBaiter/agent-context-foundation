@@ -6,8 +6,8 @@
         "matcher": "startup|resume|clear|compact|fork",
         "hooks": [{
           "type": "command",
-          "command": "python3 \"$(git rev-parse --show-toplevel)/integrations/codex/agent_context_hook.py\"",
-          "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'integrations/codex/agent_context_hook.py')\"",
+          "command": "python3 \"$(git rev-parse --show-toplevel)/skills/agent-context-foundation/integrations/codex/agent_context_hook.py\"",
+          "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'skills/agent-context-foundation/integrations/codex/agent_context_hook.py')\"",
           "timeout": 10,
           "additionalContextLimit": 1000
         }]
@@ -16,8 +16,8 @@
     "UserPromptSubmit": [
       {"hooks": [{
         "type": "command",
-        "command": "python3 \"$(git rev-parse --show-toplevel)/integrations/codex/agent_context_hook.py\"",
-        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'integrations/codex/agent_context_hook.py')\"",
+        "command": "python3 \"$(git rev-parse --show-toplevel)/skills/agent-context-foundation/integrations/codex/agent_context_hook.py\"",
+        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'skills/agent-context-foundation/integrations/codex/agent_context_hook.py')\"",
         "timeout": 10,
         "additionalContextLimit": 1000
       }]}
@@ -25,8 +25,8 @@
     "SubagentStart": [
       {"hooks": [{
         "type": "command",
-        "command": "python3 \"$(git rev-parse --show-toplevel)/integrations/codex/agent_context_hook.py\"",
-        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'integrations/codex/agent_context_hook.py')\"",
+        "command": "python3 \"$(git rev-parse --show-toplevel)/skills/agent-context-foundation/integrations/codex/agent_context_hook.py\"",
+        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'skills/agent-context-foundation/integrations/codex/agent_context_hook.py')\"",
         "timeout": 10,
         "additionalContextLimit": 1000
       }]}
@@ -34,8 +34,8 @@
     "Stop": [
       {"hooks": [{
         "type": "command",
-        "command": "python3 \"$(git rev-parse --show-toplevel)/integrations/codex/agent_context_hook.py\"",
-        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'integrations/codex/agent_context_hook.py')\"",
+        "command": "python3 \"$(git rev-parse --show-toplevel)/skills/agent-context-foundation/integrations/codex/agent_context_hook.py\"",
+        "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel; py -3 (Join-Path $root 'skills/agent-context-foundation/integrations/codex/agent_context_hook.py')\"",
         "timeout": 10
       }]}
     ]

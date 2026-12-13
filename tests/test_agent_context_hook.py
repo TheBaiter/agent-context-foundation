@@ -1,4 +1,4 @@
-"""Run with: python3 -m unittest discover -s integrations/codex/tests -v"""
+"""Run with: python3 -m unittest discover -s tests -v"""
 import importlib.util
 import json
 import os
@@ -9,8 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-PROJECT = Path(__file__).resolve().parents[3]
-SCRIPT = PROJECT / 'integrations' / 'codex' / 'agent_context_hook.py'
+PROJECT = Path(__file__).resolve().parents[1]
+SCRIPT = PROJECT / 'skills' / 'agent-context-foundation' / 'integrations' / 'codex' / 'agent_context_hook.py'
 spec = importlib.util.spec_from_file_location('acf_hook', SCRIPT)
 acf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acf)

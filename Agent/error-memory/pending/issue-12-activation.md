@@ -15,7 +15,8 @@
 - Memory lifecycle: verify user-correction capture, recurring-error reuse, domain routing, scope-change retirement, backlog exclusion, related-check grouping, cross-session retrieval and bounded/evidence-preserving closeout.
 - Read-only domains: verify actual agent exclusion of shared engineering memory during ordinary operations, and ordinary-operation skill exclusion separately from engineering boundary reviews. Bridge/module/hook wording reconciled; synthetic reminder test passed.
 - Optional Codex hook: verify Windows/Codex execution and advisory limits in the real host. Linux unit regressions for repeated edits, malformed markers, workspace containment, legacy routing and private ignored paths passed. The hook remains advisory; no private content collection.
-- Check installed versions and package parity before synchronizing an authorized downstream pilot. Do not propagate automatically.
+- Check installed versions and package parity before synchronizing an authorized downstream pilot. Verify named-skill discovery at `skills/agent-context-foundation/SKILL.md`, upgrade of the old root-path lock, removal of obsolete development files from the installation, and preservation of unrelated skills. Use the supported installer; do not propagate automatically or infer fresh-host activation from a matching package tree.
+- The adapter unit suite now lives under `tests/`; run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v` from the source repository. Recheck the relocated pilot command on Windows and POSIX; no hook trust change is authorized by relocation.
 
 - Windows: recheck both symlink cases on a host with symlink privileges.
 
