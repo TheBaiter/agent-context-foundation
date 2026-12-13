@@ -20,9 +20,32 @@ Agent/
 
 Use the templates in `references/templates/base-readme.md` and `references/templates/base-index.md`.
 
+## Standing and stage-required instructions
+
+Keep the effective root AGENTS.md short but sufficient even if skill selection fails. It must retain:
+
+- authorized product/task boundary and global safety, privacy, credential and destructive-action restrictions;
+- applicable repository-wide Git, approval, review and deployment prohibitions or gates (no invented policy);
+- mandatory startup skill/domain routing, when to read the routed rules, and scope-change/handoff behavior;
+- minimum change, meaningful error capture, verification, honest blockers and closeout obligations.
+
+Project-specific details may be routed, but a safety or authorization gate must be known before the affected action. Preserve generated/scoped rules and overrides. Do not move an unconditional restriction behind a discretionary read.
+
+Use existing Agent/ owners, not a prescribed folder tree. README is a concise orientation; INDEX maps task/trigger and stage to required file(s). A route is conditional on the task, not optional once applicable. Read before the stage or side effect, not after. Load additional rules if the task changes; do not reload unrelated context. If a required owner is unavailable, stop the affected action and report the blocker.
+
+| Stage | Required when applicable |
+| --- | --- |
+| Start / scope | Effective AGENTS.md, entry/router, chosen domain, compact error and pending indexes |
+| Diagnose / plan | Relevant contracts, project map, risk and planning rules |
+| Implement / operate | Applicable owner rules, tools, subtree restrictions and permission gates |
+| Verify | Exact test, review, security and visual checklists for the change |
+| Close / handoff | Applicable acceptance, task evidence and error-memory lifecycle |
+
+These are routing stages, not required folders or five new files. Simple tasks may pass several stages together. Use existing modules or scoped AGENTS.md where appropriate; create only justified owners.
+
 ## Rules
 
-- Root guidance contains only truly global behavior.
+- Root guidance contains the standing baseline, not every detailed rule.
 - Local rules live close to the subtree they govern.
 - Routers point to canonical owners instead of repeating them.
 - Do not create empty modules.

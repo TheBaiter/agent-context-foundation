@@ -35,7 +35,7 @@ Each layer should answer a decision the previous layer could not.
 
 A router points; it does not duplicate the destination.
 
-Splitting a large file into many files is not progressive disclosure if agents still load all of them.
+Splitting a large file into many files is not progressive disclosure if agents still load all of them. Conditional loading is not optional compliance: the matching task/stage route must be read before its action. The standing baseline must still protect safety and authorization if skill selection fails. A missing mandatory route blocks the affected action.
 
 ## Canonical Ownership
 
@@ -67,7 +67,7 @@ No evidence means no module.
 
 Preserve existing agent standards when valid.
 
-Global guidance should contain only global rules. Put subtree-specific guidance close to the owning subtree.
+Global guidance should contain the minimum mandatory rules that apply across the project, including scope, safety, project policy, routing, verification and closeout. Put detailed stage/task and subtree rules at their canonical owners and route them with explicit required triggers. Preserve obligations through migration, not merely their topic names.
 
 More specific local guidance should not be copied into global docs.
 
