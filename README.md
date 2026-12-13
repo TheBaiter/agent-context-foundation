@@ -114,7 +114,7 @@ This skill tries to prevent that.
 
 A supported capability is not automatically generated. A module exists only when repository evidence shows that it reduces future risk, confusion, or rediscovery.
 
-The correct result may be no documentation change.
+The correct result may be no documentation change. When editing instructions, apply the [growth review](references/modules/foundation.md): update existing owners, avoid duplicate files, measure the affected default read and file count, justify growth, and review at 75% of a known effective standing limit. This is a review trigger, not a hard size cap or a reason to discard obligations.
 
 ## Minimum Foundation
 

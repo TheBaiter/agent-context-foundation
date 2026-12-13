@@ -61,7 +61,7 @@ A supported module is not a required module.
 
 Create a module only when evidence shows it reduces future cost or risk, such as repeated rediscovery, recurring mistakes, non-obvious ownership, durable constraints, or repeated fragile procedures.
 
-No evidence means no module.
+No evidence means no module. Prefer replacing the existing owner's rule to appending another. For instruction edits use the foundation module's bounded growth review; measure the effective standing and default-read routes, not a single file in isolation. Necessary growth is justified, not forbidden.
 
 ## Scope
 

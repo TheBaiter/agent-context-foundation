@@ -55,6 +55,12 @@ These are routing stages, not required folders or five new files. Simple tasks m
 - Task execution history belongs in the project task system, not in durable agent docs.
 - Reuse the repository's existing temporary workspace for disposable QA/visual/debug artifacts; if none exists, use `.agent-temp/`.
 
+## Growth control (required when editing instructions)
+
+Default to no new instruction file or rule unless it prevents a concrete failure, preserves an authorized constraint, or reduces repeated expensive discovery. Check the affected owner first. Replace stale or overlapping wording, link instead of copying, and keep issue history outside active instructions. Do not create mirrors of installed skills, speculative categories, empty directories, or a new rule for each occurrence of the same mistake.
+
+For instruction changes, compare before/after UTF-8 bytes of affected standing instructions and the reachable default read (shared entry + selected domain + required startup routes), plus affected instruction file count. Measure only relevant routes; report justified net growth and the owner. Do not count code, tests, public knowledge datasets or private user records as instruction bloat. Use the actual host's effective combined instruction limit, including global/scoped inputs when accessible. At 75% of a known standing limit, review for safe consolidation; at or above the limit, treat the affected startup route as at risk and prioritize a mapped repair before adding nonessential guidance. This is a review trigger, not a universal size cap. If the limit or effective inputs are unknown, say so. Preserve all mandatory obligations, even if a safe repair requires more text. A full audit is only required for an explicit audit or material routing/size issue; ordinary edits review only their affected owners. No new permanent metrics ledger, scheduled task or enforcement service.
+
 ## Add A Module Only With Evidence
 
 Add a module when repeated work shows a durable need:
