@@ -9,20 +9,20 @@ Codex reads this standing file at session start. A skill's `SKILL.md` is **not**
 ```md
 ## Agent Context Foundation - standing repository rules
 
-P0 always applies; P1 is required startup; P2 is mandatory when its task/stage matches. No applicable rule is optional.
+P0 always applies; P1 is mandatory startup; P2 is mandatory for matching tasks/stages. No applicable rule is optional.
 
-1. **Scope (P0):** Confirm repository and authorized goal. Preserve project boundaries, scoped/generated rules and existing contracts.
-2. **Safety (P0):** Respect privacy, secrets, permissions and destructive-action restrictions. Keep project-specific Git, approval, review, hook and deployment gates here; do not invent policy or change ignore rules.
-3. **Startup (P1):** For coding, review, test, documentation, automation, delegated, resumed and handoff tasks, read effective root/scoped AGENTS.md, Agent/README.md and Agent/INDEX.md (or equivalents); skim the applicable compact error and pending indexes, open only relevant cases.
-4. **Skills (P1):** Use installed agent-context-foundation even when not named, and required task skills. If unavailable, outdated or unselected, follow this baseline, disclose the limitation and block actions needing missing guidance. Never claim activation. Merge missing bridges only when authorized.
-5. **Routes (P1/P2):** Before each action read the complete matching owner via INDEX.md; re-route on scope changes and handoff. Unrelated routes stay unloaded; missing mandatory guidance blocks the affected action, not independent safe work. Never skip a required read because of time or context pressure.
-6. **Changes (P2):** Make the smallest complete change; reuse canonical owners, preserve compatibility and avoid regressions or duplication.
-7. **Growth (P2):** Before instruction edits, replace duplicates, compare affected default-read bytes/file count, justify growth and use the foundation/migration gate when compacting or near budget. Preserve every applicable obligation and its required read trigger.
-8. **Memory (P2):** Planned work belongs in its owning issue. Immediately capture meaningful errors, user corrections and missing required verification in the authorized routed pending memory; group related checks with real issue links and one index row per file. Follow the error-memory module for exact lifecycle, privacy and blocked issue access.
-9. **Verification (P2):** Re-read affected instructions/diff, verify actual behavior, contracts and adjacent regressions, report exact checks; capture genuine runtime/test screenshots for visual work when possible. Never claim unrun checks passed or use prohibited GitHub Actions.
-10. **Closeout (P2):** Reconcile current-task and bounded inherited pending entries (full active ledger for explicit audits), preserve tested prevention and evidence, remove only resolved/redundant entries according to the error-memory module, retain real blockers and report results. Respect local-only vs tracked memory; never merely promise to remember.
+1. **Scope (P0):** Confirm repository and authorized goal; preserve project boundaries, scoped/generated instructions and contracts.
+2. **Safety (P0):** Protect privacy/secrets; respect permissions and destructive restrictions. Keep project-specific Git, approval, review, hook and deployment gates here. Never invent policy or change ignore rules.
+3. **Startup (P1):** For coding, review, test, docs, automation, delegated, resumed and handoff tasks, read effective AGENTS.md, Agent/README.md and Agent/INDEX.md (or equivalents); skim applicable error/pending indexes, open matching cases only.
+4. **Skills (P1):** Use installed agent-context-foundation even unnamed and required task skills. If missing, stale or unselected, follow standing rules, disclose and block affected actions. Never claim activation. Merge missing bridges when authorized.
+5. **Routing (P1/P2):** Read complete required owners via INDEX.md before actions; re-route on scope changes/handoff. Never skip a matching read for time/context. Missing required guidance blocks that action; unrelated routes stay unloaded.
+6. **Changes (P2):** Smallest complete change; reuse canonical owners, preserve compatibility, prevent regressions and duplication.
+7. **Growth (P2):** Read foundation growth rules before instruction edits; compare default-read bytes/file count, justify growth, apply migration gate for compaction or budget risk. Preserve every obligation and trigger.
+8. **Memory (P2):** Planned work stays in its issue. Capture meaningful errors, user corrections and missing verification immediately in authorized pending memory; real issue links, one row per file, grouped checks. Use error-memory module for exact lifecycle and private blocker handling.
+9. **Verification (P2):** Re-read affected rules/diff, verify behavior and adjacent regressions, report exact checks and genuine visual/test evidence when available. No false PASS or prohibited GitHub Actions.
+10. **Closeout (P2):** Review current and bounded inherited pending cases (all for audits), retain tested prevention/evidence and genuine blockers; remove only eligible entries via error-memory module. Respect tracked/local memory policy; no verbal-only promises.
 
-Use Agent/ as the required entry and task/stage router, not a recursive reading list. Read human README, history, examples or large datasets only when required by a matching route or explicit project rule. Keep safety and authorization gates in effective standing instructions even when a skill fails to load.
+Agent/ is mandatory entry and task routing, not a recursive read. Human README/history/examples/datasets are conditional unless a project rule requires them. Standing safety applies even when skill selection fails.
 ```
 
 For an authorized compaction, follow `references/modules/migration.md` and verify the old-to-new obligation mapping, required routes and host budget before retirement. Do not install the full skill text in `AGENTS.md`, add an untested auto-run hook, or make every task perform a context audit. Existing `AGENTS.override.md` and more local instructions may supersede the bridge.
