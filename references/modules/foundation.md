@@ -29,9 +29,11 @@ Keep the effective root AGENTS.md short but sufficient even if skill selection f
 - mandatory startup skill/domain routing, when to read the routed rules, and scope-change/handoff behavior;
 - minimum change, meaningful error capture, verification, honest blockers and closeout obligations.
 
+Use the standing bridge template's ten numbered rule groups as a compact starting point, not a universal word limit or a substitute for project-specific restrictions. Organize P0 as unconditional safety/scope/permission gates, P1 as mandatory startup, and P2 as mandatory matching task/stage requirements. A priority label never makes a matching rule discretionary. The human-facing root README is conditional unless an existing effective rule requires it. Change that rule coherently through the migration gate rather than silently skipping it.
+
 Project-specific details may be routed, but a safety or authorization gate must be known before the affected action. Preserve generated/scoped rules and overrides. Do not move an unconditional restriction behind a discretionary read.
 
-Use existing Agent/ owners, not a prescribed folder tree. README is a concise orientation; INDEX maps task/trigger and stage to required file(s). A route is conditional on the task, not optional once applicable. Read before the stage or side effect, not after. Load additional rules if the task changes; do not reload unrelated context. If a required owner is unavailable, stop the affected action and report the blocker.
+Use existing Agent/ owners, not a prescribed folder tree. README is a concise orientation; INDEX maps task/trigger and stage to required file(s). A route is conditional on the task, not optional once applicable. The router must identify the actual owner path (or precise self-contained section), trigger and required read stage. If it matches, read the entire required owner/section before the action; merely mentioning it or skimming headings is insufficient. If it does not match, do not load it. Record actual read traces when evaluating routing behavior, not a permanent per-task context log. Read before the stage or side effect, not after. Load additional rules if the task changes; do not reload unrelated context. If a required owner is unavailable, stop the affected action and report the blocker.
 
 | Stage | Required when applicable |
 | --- | --- |

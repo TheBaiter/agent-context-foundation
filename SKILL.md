@@ -7,11 +7,11 @@ description: Use for repository coding, debugging, review, testing, refactors, a
 
 **Read the right context, make the smallest complete change, verify it, and learn from meaningful mistakes.** Memory belongs to the project, not the model's chat. Apply this workflow to repository tasks, not unrelated questions.
 
-## 1. Read and establish scope
+## 1. Read and establish scope (mandatory startup)
 
-- Confirm the intended repository, requested outcome and current authorized project objective before changing anything. Read effective root/scoped `AGENTS.md`, then the project's `Agent/README.md`, `Agent/INDEX.md` or existing equivalents. Follow the selected domain's actual routes, including its error index and `pending/INDEX.md` (or routed equivalent); compatibility pointers are not write targets. Open only relevant pending files, never the entire directory.
+- Confirm the intended repository, requested outcome and current authorized project objective before changing anything. Read effective root/scoped `AGENTS.md`, then the project's `Agent/README.md`, `Agent/INDEX.md` or existing equivalents. Follow the selected domain's actual routes, including its error index and `pending/INDEX.md` (or routed equivalent); compatibility pointers are not write targets. Open only relevant pending files, never the entire directory. For a project with an explicitly read-only operational domain, follow its authorized route and do not impose engineering memory writes on operations.
 - For the first writable task, establish a missing root `AGENTS.md` bridge using `references/templates/codex-customization.md`. Merge only missing rules, preserve scoped/generated instructions, and create only minimal `Agent/README.md` and `Agent/INDEX.md` if no equivalent exists. This skill repository's own AGENTS.md does not apply to consumers.
-- **Standing vs stage-required rules:** keep task-independent safety, scope, project policy, skill routing, error capture and verification obligations in the effective `AGENTS.md` baseline. Use `Agent/INDEX.md` to resolve required instructions by task and stage before acting. Read each matching owner before its stage or side effect; re-evaluate routes on scope changes, handoffs and closeout. Applicable rules are mandatory, not optional; unrelated routes stay unloaded. Missing required guidance blocks the affected action, not independent safe work. See `references/modules/foundation.md` for the layout.
+- **Standing vs stage-required rules:** keep task-independent safety, scope, project policy, skill routing, error capture and verification obligations in the effective `AGENTS.md` baseline. Use `Agent/INDEX.md` to resolve required instructions by task and stage before acting. Read each matching owner before its stage or side effect; re-evaluate routes on scope changes, handoffs and closeout. Applicable rules are mandatory, not optional; unrelated routes stay unloaded. Classify each route as standing, required before a matching task/stage, or not applicable. A required route must be read and understood before the affected action; merely listing it or reading its heading is not compliance. Never skip it to save time or context. Use precise paths/sections, not recursive reads. The public README and historical references are not default reads unless an effective project rule or matching route requires them. Missing required guidance blocks the affected action, not independent safe work. See `references/modules/foundation.md` for the layout.
 - Resolve contradictions against current authorized requirements, not historical issues. If the objective changed, reconcile affected pending work: retain necessary checks, retire superseded work with its decision/evidence anchor, and do not call retirement a verified fix.
 - Read an issue only if named, needed for a real dependency/contradiction, or relevant to a confirmed error. Never preload entire issue lists, histories or unrelated modules. Use `references/task-boundaries.md` for material cross-mode risks; distinguish app login, external authorization, permitted operations and persistence.
 - Respect the repository's language, encoding, privacy, Git, test and deployment policies. Do not change other repositories, global instructions, ignore rules or hook trust without authority. If writing, access or a required skill is unavailable, report the blocker; continue permitted independent work.
@@ -37,7 +37,7 @@ If a documented mistake recurs, check whether the earlier prevention was loaded,
 - For a visual demo or UI change, inspect the actual running result and capture genuine screenshots of the tested state where supported. Never substitute mockups, source or generated images for runtime evidence. Share real evidence when possible.
 - If a required check is blocked, report the reason, remaining risk and next action. Do not claim PASS or close an issue whose required verification is outstanding. Do not substitute GitHub Actions for local/manual checks where project policy forbids it.
 
-## 5. Close error memory before delivery
+## 5. Close error memory before delivery (when the engineering memory lifecycle applies)
 
 Read the active pending index again; open only selected files. Review all entries from this task and up to five relevant or oldest actionable inherited entries when backlog exists. For an explicit memory audit reconcile the entire applicable queue, in batches if necessary.
 
@@ -59,9 +59,9 @@ Use this trigger table before the relevant stage. A matching route is mandatory;
 
 | Need | Reference |
 | --- | --- |
-| Missing foundation route | `references/modules/foundation.md` |
+| Missing foundation route or instruction growth review | `references/modules/foundation.md` |
 | Expensive owner discovery | `references/modules/project-map.md` |
-| Meaningful errors and corrections | `references/modules/error-memory.md` |
+| Meaningful errors, corrections, pending verification or memory closeout | `references/modules/error-memory.md` |
 | Repeated fragile procedure | `references/modules/tools.md` |
 | Repeated cross-cutting rediscovery | `references/modules/summaries.md` |
 | Durable planning conventions | `references/modules/planning.md` |
