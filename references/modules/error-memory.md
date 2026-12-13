@@ -1,6 +1,6 @@
 # Project-Owned Error Memory
 
-Read for a meaningful mistake, user correction or memory maintenance. Memory belongs to the project, not model chat. Respect its Git-tracked/local-only choice and privacy; never change ignore rules automatically.
+Read when the authorized memory lifecycle applies: for meaningful mistakes, user corrections, concrete missing verification or memory maintenance. Memory belongs to the project, not model chat. Respect its Git-tracked/local-only choice and privacy; never change ignore rules automatically.
 
 ## Layout
 

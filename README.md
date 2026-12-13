@@ -98,7 +98,7 @@ The skill follows these principles:
 
 When the skill applies, its relevant rules are meant to be executed.
 
-A route is conditional, not optional: once the task or stage matches, read its complete required owner or precise section before acting and apply its rules. Never skip a matching read for context pressure. Use the ten-rule standing bridge as a starting point, preserve actual project restrictions, and inspect real read traces in fresh-host evaluations. Re-evaluate at task/scope changes and closeout; do not read unrelated modules. Missing mandatory guidance blocks the affected action. Keep global safety and authorization gates in the standing file, even if skill selection fails.
+A route is conditional, not optional: once the task or stage matches, read its complete required owner or precise section before acting and apply its rules. Never skip a matching read for context pressure; re-read changed governing instructions before affected actions. Honor full-file requirements and authorized read-only domain exclusions. Use the ten-rule standing bridge as a starting point, preserve actual project restrictions, and inspect real read traces in fresh-host evaluations. Re-evaluate at task/scope changes and closeout; do not read unrelated modules. Missing mandatory guidance blocks the affected action. Keep global safety and authorization gates in the standing file, even if skill selection fails.
 
 For compaction, [the migration module](references/modules/migration.md) requires an old-to-new obligation map, preserved conditions/exceptions and mandatory read triggers, verified references and effective host/default-read budget. Do not retire unresolved rules or shrink for a numerical target. Use existing owners, not a fixed folder per stage.
 

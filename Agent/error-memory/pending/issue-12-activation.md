@@ -4,15 +4,15 @@
 - Status: blocked
 - Owner: #12 / local agent operator
 - Last reviewed: 2026-12-13
-- Blocker: fresh installed-agent session unavailable; static self-review found unresolved hook and routing defects.
+- Blocker: fresh installed-agent session and independent reviewer unavailable; local Linux hook tests pass, but actual Codex behavior is unverified.
 
 ## Required next checks
 
 - Fresh host: implicit activation, standing restrictions when selection fails, task/stage-required reads before side effects, scope changes, missing-route blocking and lightweight trivial tasks. Inspect actual read traces and action order, including negative controls.
 - Context maintenance: preserve obligation mapping; verify duplicate prevention, necessary growth, near-budget and routine-task cases. Re-read changed governing instructions before affected actions.
 - Memory lifecycle: verify user-correction capture, recurring-error reuse, domain routing, scope-change retirement, backlog exclusion, related-check grouping, cross-session retrieval and bounded/evidence-preserving closeout.
-- Read-only domains: reconcile bridge, module and hook guidance; verify no shared engineering memory reads/writes for ordinary operations. Test ordinary-operation skill exclusion separately from engineering boundary reviews.
-- Optional Codex hook: test dirty-to-dirty Git-visible edits, malformed markers, workspace containment, legacy routing and Windows/Codex execution. The hook remains advisory; no private content collection.
+- Read-only domains: verify actual agent exclusion of shared engineering memory during ordinary operations, and ordinary-operation skill exclusion separately from engineering boundary reviews. Bridge/module/hook wording reconciled; synthetic reminder test passed.
+- Optional Codex hook: verify Windows/Codex execution and advisory limits in the real host. Linux unit regressions for repeated edits, malformed markers, workspace containment, legacy routing and private ignored paths passed. The hook remains advisory; no private content collection.
 - Check installed versions and package parity before synchronizing an authorized downstream pilot. Do not propagate automatically.
 
 ## Evidence
@@ -21,4 +21,4 @@
 - [Full prior evidence and historical anchors](https://github.com/TheBaiter/agent-context-foundation/blob/de1669df3ec22d0d797792b40f172ff51cef076f/Agent/error-memory/pending/issue-12-activation.md).
 - [Previous ledger](https://github.com/TheBaiter/agent-context-foundation/blob/88dfada15af278704b4717db9db197106a2b145c/Agent/error-memory/PENDING.md).
 
-Prior hook unit checks and static validation are recorded in the historical evidence; they do not prove actual agent activation or current runtime correctness. No fresh-host evaluation or independent review has been performed. Keep pending until all applicable checks are verified; retain downstream verification with its owner.
+Current Linux evidence: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s integrations/codex/tests -v` passed 26/26 against exact Git blobs (hook abbe8f50fe3a356671e9b9756940e0ba7c283002, tests 4cf31f873bd2a2ddf5d006057bdbb027702a9e43, config 8b714ed3411ddb79ea5de958f368e276aa9f7bef). Prior evidence remains linked; unit tests do not prove agent activation. No fresh-host evaluation or independent review has been performed. Keep pending until all applicable checks are verified; retain downstream verification with its owner.

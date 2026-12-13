@@ -1,6 +1,6 @@
 # Foundation Module
 
-Read when creating, repairing, or compacting a repository's agent instruction foundation.
+Read before instruction edits, growth review, or foundation creation, repair or compaction.
 
 ## Decision
 
@@ -33,11 +33,11 @@ Use the standing bridge template's ten numbered rule groups as a compact startin
 
 Project-specific details may be routed, but a safety or authorization gate must be known before the affected action. Preserve generated/scoped rules and overrides. Do not move an unconditional restriction behind a discretionary read.
 
-Use existing Agent/ owners, not a prescribed folder tree. README is a concise orientation; INDEX maps task/trigger and stage to required file(s). A route is conditional on the task, not optional once applicable. The router must identify the actual owner path (or precise self-contained section), trigger and required read stage. If it matches, read the entire required owner/section before the action; merely mentioning it or skimming headings is insufficient. If it does not match, do not load it. Record actual read traces when evaluating routing behavior, not a permanent per-task context log. Read before the stage or side effect, not after. Load additional rules if the task changes; do not reload unrelated context. If a required owner is unavailable, stop the affected action and report the blocker.
+Use existing Agent/ owners, not a prescribed folder tree. README is a concise orientation; INDEX maps task/trigger and stage to required file(s). A route is conditional on the task, not optional once applicable. The router must identify the actual owner path (or project-authorized self-contained section; honor full-file requirements), trigger and required read stage. If it matches, read the entire required owner/section before the action; merely mentioning it or skimming headings is insufficient. If it does not match, do not load it. Record actual read traces when evaluating routing behavior, not a permanent per-task context log. Read before the stage or side effect, not after. Re-route if the task changes; re-read changed governing instructions before affected actions. Do not reload unrelated context. If a required owner is unavailable, stop the affected action and report the blocker.
 
 | Stage | Required when applicable |
 | --- | --- |
-| Start / scope | Effective AGENTS.md, entry/router, chosen domain, compact error and pending indexes |
+| Start / scope | Effective AGENTS.md, entry/router, chosen domain, compact error and pending indexes only when the authorized memory lifecycle applies |
 | Diagnose / plan | Relevant contracts, project map, risk and planning rules |
 | Implement / operate | Applicable owner rules, tools, subtree restrictions and permission gates |
 | Verify | Exact test, review, security and visual checklists for the change |
