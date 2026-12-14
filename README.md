@@ -1,99 +1,97 @@
 # Agent Context Foundation
 
-[![Agent Skill](https://img.shields.io/badge/agent_skill-context_foundation-334155)](skills/agent-context-foundation/SKILL.md)
+A skill that helps coding agents understand a project, learn from mistakes and keep their knowledge useful as the project evolves.
 
-**Project-owned context. Selective memory. Verified work.**
+## Why I built this
 
-Agent Context Foundation is an agent skill that helps coding agents understand a repository, follow its current constraints, retain useful lessons across sessions, and avoid unnecessary context, documentation and issue creation.
+I built Agent Context Foundation because coding agents often start a new session without the knowledge gained in previous ones. They repeat investigations, overlook project rules, make the same mistakes and sometimes create unnecessary documentation or issues.
 
-It is a context foundation, not a development framework, project tracker or autonomous memory service. It works with existing project conventions and does not require a database, MCP server or background process.
+I wanted a way to keep useful knowledge inside the project, without turning its history into a growing list of permanent instructions. The goal is to help agents work consistently across sessions while reading only the context they actually need.
 
-[Installation](#installation) · [How it works](#how-it-works) · [Project memory](#project-memory) · [Compatibility](#compatibility-and-limitations) · [Development](#development)
+## When to use it
 
-## Why Agent Context Foundation?
+Use this skill if you work with coding agents on an evolving project, especially when you:
 
-Coding agents often rediscover the same architecture, repeat previously corrected mistakes, or carry historical instructions into work where they no longer apply. Storing everything makes this worse.
+- Switch between agents or start new sessions frequently.
+- Need agents to respect existing architecture, rules and contracts.
+- Keep correcting the same mistakes or explaining the same project details.
+- Want agents to verify their changes and avoid unnecessary issues or documentation.
+- Need to update or remove old project knowledge as the code changes.
 
-The skill aims to minimize the total cost of working correctly: context retrieval, implementation, verification, correction and handoff. It retains knowledge only while that knowledge improves future decisions.
+It complements your existing project instructions and other development skills. It is not a replacement for them, a project manager or a coding framework. Routine use of an existing application or CLI does not require this engineering workflow.
 
-| Capability | Behavior |
+## How it works
+
+The skill guides the agent through a simple process:
+
+1. **Understand:** identify the task, read the relevant project instructions and locate the affected code.
+2. **Act:** make the smallest complete change, using a level of effort appropriate to the risk.
+3. **Verify:** check the result, related behavior and possible regressions. Report anything that could not be tested.
+4. **Learn:** record meaningful mistakes in the task history and retain only verified lessons that can help with future work.
+5. **Maintain:** update or retire affected lessons when the project changes.
+
+A typo needs a small check, not a formal plan. A feature or bug fix needs a clear scope and regression checks. A security, data or architecture change needs deeper verification.
+
+The agent reads detailed instructions only when they apply. It does not need to scan every file, issue or previous task.
+
+## Project memory
+
+I designed memory to evolve with the project rather than grow indefinitely.
+
+| What happened | What the agent keeps |
 | --- | --- |
-| Context routing | Read the relevant project instructions before acting, not the entire repository or issue history. |
-| Proportional execution | Adjust planning and verification depth to the risk of the task. |
-| Project-owned memory | Capture meaningful mistakes and retain only verified, reusable prevention. |
-| Evolving knowledge | Revalidate affected lessons when the project changes; retire obsolete ones without losing needed evidence. |
-| Traceability | Reuse existing task records; create issues only for justified, authorized work. |
-| Verification | Check actual behavior, adjacent regressions and required evidence before declaring completion. |
+| A one-time mistake was fixed | Evidence in the existing task record. |
+| A mistake could happen again | A verified lesson or a technical safeguard, such as a regression test. |
+| A required check remains unresolved | A short pending record if needed for the next session. |
+| The project changes | A review of the affected lessons, not the entire memory. |
+
+For example, an agent may learn to avoid duplicate polling timers. If the application later switches to WebSockets, the agent checks whether polling still exists. It updates or retires the old lesson if its conditions no longer apply, without losing needed evidence or weakening project rules.
+
+A lesson is not a permanent prohibition. It should describe when it applies and point to evidence. An issue is not required to record a mistake; new issues are reserved for justified, authorized work.
+
+Memory stays in your project. You decide whether to share it through version control or keep it local. The installed skill is read-only during normal project work and never receives consumer project memory.
 
 ## Installation
 
-Install the named skill using the [Skills CLI](https://github.com/vercel-labs/skills) (requires Node.js/npm and access to this repository). See its [command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md). The distributable entry point is [SKILL.md](skills/agent-context-foundation/SKILL.md).
+Install with the [Skills CLI](https://github.com/vercel-labs/skills) (Node.js and npm required).
 
-For Codex, available across repositories:
+For Codex, across your projects:
 
 ```bash
 npx skills add TheBaiter/agent-context-foundation -g -a codex --skill agent-context-foundation
 ```
 
-For Codex, scoped to the current project:
+For a single project, run from its root:
 
 ```bash
 npx skills add TheBaiter/agent-context-foundation -a codex --skill agent-context-foundation
 ```
 
-Merge the [standing instructions template](skills/agent-context-foundation/references/templates/codex-customization.md) into the target project's effective instructions, preserving existing rules and overrides. A global Codex bridge can request the skill across projects, but project-specific constraints belong in each project.
+Merge the [standing instructions template](skills/agent-context-foundation/references/templates/codex-customization.md) into your project's effective `AGENTS.md`, preserving existing rules and overrides. A global Codex instruction file can also request the skill across projects; each project's own rules stay local.
 
-Start a fresh agent session. For explicit invocation in Codex, use:
+Start a fresh session. You can explicitly request the skill in Codex:
 
 ```text
-$agent-context-foundation Fix the reported regression and verify the affected behavior.
+$agent-context-foundation Fix the reported bug and verify the affected behavior.
 ```
 
-On the first authorized writable engineering task, the skill establishes or repairs the project's minimal root bridge and routing if needed. It reuses valid existing equivalents and does not create empty modules. Read-only tasks must not perform bootstrap writes.
+The skill can establish missing project instructions during an authorized writable engineering task. It does not overwrite existing rules or initialize memory during read-only work.
 
 ### Updating
 
-For a global installation:
-
 ```bash
-npx skills check
+# Global installation
 npx skills update agent-context-foundation -g
-```
 
-For a project installation, run from the target project root:
-
-```bash
+# Project installation (from the project root)
 npx skills update agent-context-foundation -p
 ```
 
-Check available installations with `npx skills ls -a codex` (add `-g` for global installations). Review local changes before updating, and re-add the named skill when required. If an old lock points to the former root skill path, re-add rather than editing hashes manually. Check the installed package and effective project instructions; a source update does not rewrite downstream bridges or hooks. Review and merge changes with the project owner, then start a fresh session.
+See the [CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for installation and update options. Review installed copies and local instructions after updating, then start a new session. If an old lock points to a previous package location, re-add the named skill rather than editing hashes manually. Updates do not automatically rewrite your existing instructions or hooks.
 
-## How it works
+## What changes in your project?
 
-```mermaid
-flowchart TD
-    A[Authorized task] --> B[Project instructions and scope]
-    B --> C[Select matching context and execution level]
-    C --> D[Smallest complete change]
-    D --> E[Verify behavior and regressions]
-    E --> F[Reconcile relevant knowledge and task evidence]
-```
-
-The skill is the decision and routing layer. Detailed rules live in focused [references](skills/agent-context-foundation/references/), loaded only when applicable. A matching required route is mandatory; missing binding guidance blocks the affected action, not unrelated safe work.
-
-### Execution levels
-
-| Level | Appropriate for | Expected depth |
-| --- | --- | --- |
-| Lightweight | Narrow low-risk edits or reviews | Relevant instructions, targeted check, concise result. |
-| Development | Features, behavior changes and nontrivial fixes | Scope, diagnosis, plan, implementation and regression checks. |
-| Critical | Material security, authorization, persistence, migrations or contract risk | Explicit boundaries, positive and negative checks, staged risk review and independent revalidation when available. |
-
-All levels preserve authorization, project policy, required routes and truthful verification. Escalate when the scope or risk changes.
-
-### Project structure
-
-Use the project's existing instruction layout. If a new foundation is required, the minimal shape is:
+The skill reuses your existing instruction structure. If none exists, it starts with a minimal layout:
 
 ```text
 your-project/
@@ -103,82 +101,48 @@ your-project/
     └── INDEX.md
 ```
 
-The root bridge holds mandatory standing rules. The index routes tasks to their actual owners. Add memory, project maps, planning conventions or checklists only when concrete project needs justify them.
+- `AGENTS.md` contains the project rules that must be available at startup.
+- `Agent/README.md` provides a short project orientation.
+- `Agent/INDEX.md` points to the relevant instructions and knowledge.
 
-Routine use of an existing tool, including data writes, delegated work and resumed operations, stays in its operational domain. It does not automatically trigger engineering bootstrap or shared memory.
+Memory files, project maps and checklists are added only when needed. Existing equivalents are reused. No database, external memory service or background process is required.
 
-## Project memory
-
-Memory belongs to the **authorized target project**, not the model's chat or the installed skill directory. The upstream repository owns only its own maintenance context.
-
-The skill separates three kinds of information:
-
-| Information | Where it belongs |
-| --- | --- |
-| Current task and one-off errors | Existing task record or authorized evidence. |
-| Reusable verified lessons | Project memory or an existing technical safeguard. |
-| Mandatory constraints | Effective project instructions and authorized contracts. |
-
-A lesson records its scope, applicability, prevention and evidence. Before using it, check whether its conditions still hold. Reevaluate only affected lessons when architecture, dependencies, contracts or workflows change. Keep, narrow, retire or revalidate according to evidence; age alone is not a reason to remove it.
-
-Resolved one-off repairs do not automatically become permanent memory. Preserve meaningful unresolved errors or required checks only when continuity is needed. Prefer existing tests and validation over redundant prose, and never weaken binding rules in the name of memory cleanup.
-
-An issue is optional. Open one only through the [issue creation gate](skills/agent-context-foundation/references/task-traceability.md) for justified, authorized tracking. The [memory lifecycle](skills/agent-context-foundation/references/modules/error-memory.md) defines the exact promotion, review and retirement rules.
-
-Project policy controls whether knowledge is shared through version control or kept locally. No automatic publication, ignore-rule changes or cross-project copying.
-
-### Distribution and ownership
-
-```text
-agent-context-foundation/          # upstream development repository
-├── README.md
-├── AGENTS.md                     # development instructions
-├── Agent/                        # upstream maintenance context only
-├── evals/
-├── tests/
-└── skills/
-    └── agent-context-foundation/ # distributable skill
-        ├── SKILL.md
-        ├── agents/
-        ├── references/
-        └── integrations/
-```
-
-Only the named skill package is intended for installation. Root development instructions, maintenance memory, evaluations, tests and local development hooks are not consumer context.
-
-Treat the installed skill as a read-only instruction source during ordinary project work. Resolve memory destinations relative to the authorized target project, never relative to the skill file. If a destination cannot be established safely, report the limitation rather than writing into the skill or another repository. The upstream repository's own context is used only when explicitly working on that repository. Use the [temporary workspace rules](skills/agent-context-foundation/references/modules/temporary-workspace.md) for disposable artifacts; they are not a second task or memory store.
+The development repository's own `Agent/`, tests and evaluations are separate from the [installable package](skills/agent-context-foundation/). They are not part of your project's context.
 
 ## Examples
 
 | Request | Expected behavior |
 | --- | --- |
-| Fix a typo in a known file. | Targeted inspection and check; no unnecessary issue or permanent memory. |
-| Correct a recurring regression. | Verify the repair and update the existing preventive owner if it remains useful. |
-| Replace a persistence mechanism. | Preserve contracts and reevaluate only affected historical lessons. |
-| Use an existing CLI to save results. | Follow its operational instructions, without automatic engineering context or memory. |
-| Resume interrupted development. | Recover the authorized task record and relevant project evidence. |
+| "Fix this typo." | Inspect the relevant file and check the edit without unnecessary planning or memory. |
+| "This bug happened again." | Find the cause, check why the previous prevention failed, fix it and verify the result. |
+| "Replace the current storage layer." | Preserve required contracts and review lessons affected by the migration. |
+| "Continue the work from the previous session." | Recover the existing task and relevant project knowledge. |
+| "Use the CLI to save these results." | Follow the tool's own instructions without starting an engineering workflow. |
 
 ## Compatibility and limitations
 
-The package uses the [Agent Skills format](https://agentskills.io/specification). Its core rules are independent of programming language, framework and tracker. Codex has an explicit standing bridge and optional [lifecycle adapter](skills/agent-context-foundation/integrations/codex/README.md). Other hosts require their own supported instruction and skill-discovery mechanisms.
+I designed the core skill to be independent of programming language, framework and task tracker. It uses the [Agent Skills format](https://agentskills.io/specification), with explicit Codex setup guidance and an optional [Codex lifecycle adapter](skills/agent-context-foundation/integrations/codex/README.md).
 
-- Installing a skill does not guarantee implicit selection or compliance. Verify actual loading and actions in a fresh session.
-- Hooks are opt-in, host-specific and advisory. The Codex adapter uses local disposable Git fingerprints; it does not write project memory, collect prompts or prove that tests ran.
-- No universal Git, approval, deployment or authentication policy is imposed. Existing project requirements retain authority.
-- A separate skill such as [Ponytail](https://github.com/DietrichGebert/ponytail) may complement the foundation; it is not a dependency.
+Installation alone does not guarantee that an agent will select or follow a skill. Check its behavior in a fresh session. The optional hook requires explicit trust and provides reminders; it does not enforce filesystem access or prove that tests ran. Other agents need their own supported setup.
 
-## Development
+Local tests and synthetic evaluations are available. Full installed-agent behavior and Windows integration still require validation. I do not claim that the skill eliminates all mistakes or guarantees lower token usage.
 
-The [foundation principles](skills/agent-context-foundation/references/foundation-principles.md) and [migration rules](skills/agent-context-foundation/references/modules/migration.md) govern changes to the skill. Preserve mandatory obligations, update canonical owners, and measure the affected default context rather than shrinking files at the expense of behavior.
+## Further reading
 
-Run the local test suite from the upstream repository root (Python 3.10+ and Git required for adapter tests):
+- [Skill instructions](skills/agent-context-foundation/SKILL.md)
+- [Memory lifecycle](skills/agent-context-foundation/references/modules/error-memory.md)
+- [Context organization and growth](skills/agent-context-foundation/references/modules/foundation.md)
+- [Task tracking and issue creation](skills/agent-context-foundation/references/task-traceability.md)
+- [Evaluation guide](evals/README.md)
+
+## Development and feedback
+
+For changes to the skill itself, follow the [repository instructions](AGENTS.md) and [migration rules](skills/agent-context-foundation/references/modules/migration.md). Run the local test suite from the repository root (Python 3.10+ and Git required):
 
 ```bash
 python -B -m unittest discover -s tests -v
 ```
 
-See [evaluation guidance](evals/README.md) and the [activation case catalog](evals/activation-cases.csv) for behavioral scenarios. The offline checker validates normalized, independently observed traces; synthetic tests and static checks do not establish actual host compliance.
+The [evaluation catalog](evals/activation-cases.csv) and offline trace checker support behavioral testing; synthetic traces do not prove actual agent compliance. Do not use GitHub Actions for this repository.
 
-Fresh-host activation, cross-session behavior and Windows integration remain explicit acceptance checks. Contributions should respect [repository instructions](AGENTS.md); do not use GitHub Actions or add issues for resolved work simply to document it.
-
-Report reproducible defects with the relevant host, installed version, expected behavior and observed evidence. See [existing issues](https://github.com/TheBaiter/agent-context-foundation/issues) for actionable tracked work.
+If you find a reproducible problem, include the agent, installed version, expected behavior and observed result in an [issue](https://github.com/TheBaiter/agent-context-foundation/issues).
