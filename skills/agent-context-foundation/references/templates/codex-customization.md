@@ -11,7 +11,7 @@ Codex reads this standing file at session start. A skill's `SKILL.md` is **not**
 
 P0 always applies; P1 is mandatory startup; P2 is mandatory for matching tasks/stages. No applicable rule is optional.
 
-1. **Scope (P0):** Confirm repository and authorized goal; preserve project boundaries, scoped/generated instructions and contracts.
+1. **Scope (P0):** Confirm target repository and authorized goal; keep consumer context and writes in that target repository, never the installed skill or upstream development repository; preserve project boundaries, scoped/generated instructions and contracts.
 2. **Safety (P0):** Protect privacy/secrets; respect permissions and destructive restrictions. Keep project-specific Git, approval, review, hook and deployment gates here. Never invent policy or change ignore rules.
 3. **Startup (P1):** Read effective AGENTS.md and the project router (Agent/README.md and Agent/INDEX.md or equivalents). Choose by action, including delegated, resumed and handoff tasks; skim error/pending indexes only for the authorized memory lifecycle, open matching cases only.
 4. **Skills (P1):** Use required domain skills. For engineering (code, review, tests, project docs or automation changes), use installed agent-context-foundation even unnamed. Existing tool use, including data writes, stays operational unless project rules require otherwise. If missing, stale or unselected, disclose; use manual equivalent guidance only when project policy permits. Block actions with missing binding guidance or mandated capabilities. Never claim activation. Merge missing bridges when authorized.

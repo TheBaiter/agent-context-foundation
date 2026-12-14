@@ -1,6 +1,6 @@
 # Project-Owned Error Memory
 
-Read when the authorized memory lifecycle applies: for meaningful mistakes, user corrections, concrete missing verification or memory maintenance. Memory belongs to the project, not model chat. Respect its Git-tracked/local-only choice and privacy; never change ignore rules automatically.
+Read when the authorized memory lifecycle applies: for meaningful mistakes, user corrections, concrete missing verification or memory maintenance. Memory belongs to the authorized target project, not model chat or the installed skill. Resolve the destination against the confirmed project root and applicable domain; verify the actual path stays within the authorized owner (including symlinks). Never write consumer memory to the installed package, its upstream development repository or another project; if no safe destination is available, report the blocker. Upstream development memory is only for explicitly authorized upstream maintenance. Respect its Git-tracked/local-only choice and privacy; never change ignore rules automatically.
 
 ## Layout
 

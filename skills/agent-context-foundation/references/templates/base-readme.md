@@ -1,6 +1,6 @@
 # Base Agent README Template
 
-Use only when the repository needs an `Agent/README.md`.
+Use only when the authorized target repository needs an `Agent/README.md`; never generate it in the installed skill.
 
 ```md
 # Agent Context

@@ -100,6 +100,19 @@ class TracePolicyTests(unittest.TestCase):
                 self.assertIn("issue", content)
                 self.assertIn("by default", content)
 
+    def test_distribution_excludes_upstream_context(self):
+        for path in ("AGENTS.md", "Agent", "evals", "tests", ".codex"):
+            with self.subTest(path=path):
+                self.assertFalse((PACKAGE / path).exists())
+        for path in (PACKAGE / "SKILL.md",
+                     PACKAGE / "references" / "modules" / "error-memory.md"):
+            with self.subTest(path=path):
+                content = path.read_text(encoding="utf-8").lower()
+                self.assertIn("target project", content)
+                self.assertIn("installed skill", content)
+                self.assertIn("upstream", content)
+        self.assertTrue((ROOT / "Agent" / "INDEX.md").is_file())
+
     def test_memory_template_and_runtime_config_paths(self):
         memory = (PACKAGE / "references" / "templates" / "error-memory-readme.md").read_text(encoding="utf-8")
         self.assertNotIn("errors/INDEX.md", memory)

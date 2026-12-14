@@ -1,279 +1,178 @@
 # Agent Context Foundation
 
-[![Skill](https://img.shields.io/badge/skill-agent--context--foundation-blue)](https://github.com/TheBaiter/agent-context-foundation)
+[![Agent Skill](https://img.shields.io/badge/agent_skill-context_foundation-334155)](skills/agent-context-foundation/SKILL.md)
 
-A lightweight agent skill for ordinary repository coding tasks and agent-context maintenance. Its job is to guide the smallest complete safe change while preserving scoped instructions, regression checks and a compact error trail.
+**Project-owned context. Selective memory. Verified work.**
 
-Its job is not to impose one universal agent workflow. Its job is to help agents discover the right context, load only what matters, preserve reusable knowledge, and leave meaningful work traceable.
+Agent Context Foundation is an agent skill that helps coding agents understand a repository, follow its current constraints, retain useful lessons across sessions, and avoid unnecessary context, documentation and issue creation.
 
-## Activation: Skill Discovery Is Not Automatic Execution
+It is a context foundation, not a development framework, project tracker or autonomous memory service. It works with existing project conventions and does not require a database, MCP server or background process.
 
-**Three complementary layers improve startup reliability (the third is opt-in and host-specific):**
+[Installation](#installation) · [How it works](#how-it-works) · [Project memory](#project-memory) · [Compatibility](#compatibility-and-limitations) · [Development](#development)
 
-- **Standing guidance:** Codex reads effective global/repository `AGENTS.md` instructions. Keep the minimum mandatory scope, safety, privacy, project policy, routing, verification and closeout gates there. **Each target coding repository needs its own root `AGENTS.md` bridge** (or an already effective equivalent), in addition to the skill repository's own file. This is where the short mandatory baseline belongs.
-- **On-demand skill:** Codex initially sees skill name/description and may select the full `SKILL.md` for matching tasks. A positive `allow_implicit_invocation` flag permits selection; it does not itself start or force the skill. `agents/openai.yaml` is launcher metadata, not a startup hook.
-- **Optional host hooks:** [Codex adapter](skills/agent-context-foundation/integrations/codex/README.md) can inject minimal project routing on lifecycle events and request one extra closeout review after repository changes, if installed and trusted. Hooks improve execution reliability but do not prove agent reasoning or test outcomes. Different agent hosts require different integrations.
+## Why Agent Context Foundation?
 
-The updated description now matches normal tasks such as `fix the bug`, `implement this feature`, `refactor` and `review this code`, without requiring a literal skill mention. Installing only in one repository does **not** expose the skill in every other repository.
+Coding agents often rediscover the same architecture, repeat previously corrected mistakes, or carry historical instructions into work where they no longer apply. Storing everything makes this worse.
 
-### Codex installation and update
+The skill aims to minimize the total cost of working correctly: context retrieval, implementation, verification, correction and handoff. It retains knowledge only while that knowledge improves future decisions.
 
-The skill is now published from `skills/agent-context-foundation/SKILL.md`. Existing installations must be refreshed with the supported skill manager. If an older lock still targets the former root SKILL.md, re-add this named skill rather than editing its lock hash manually; verify that the installed package contains no development files.
+| Capability | Behavior |
+| --- | --- |
+| Context routing | Read the relevant project instructions before acting, not the entire repository or issue history. |
+| Proportional execution | Adjust planning and verification depth to the risk of the task. |
+| Project-owned memory | Capture meaningful mistakes and retain only verified, reusable prevention. |
+| Evolving knowledge | Revalidate affected lessons when the project changes; retire obsolete ones without losing needed evidence. |
+| Traceability | Reuse existing task records; create issues only for justified, authorized work. |
+| Verification | Check actual behavior, adjacent regressions and required evidence before declaring completion. |
+
+## Installation
+
+Install the named skill using the [Skills CLI](https://github.com/vercel-labs/skills). The distributable entry point is [SKILL.md](skills/agent-context-foundation/SKILL.md).
+
+For Codex, available across repositories:
 
 ```bash
-# Make this skill visible in Codex across repositories
-npx skills add TheBaiter/agent-context-foundation -g -a codex
-npx skills ls -g -a codex
+npx skills add TheBaiter/agent-context-foundation -g -a codex --skill agent-context-foundation
+```
 
-# Check/update installed copies when the repository changes
+For Codex, scoped to the current project:
+
+```bash
+npx skills add TheBaiter/agent-context-foundation -a codex --skill agent-context-foundation
+```
+
+Merge the [standing instructions template](skills/agent-context-foundation/references/templates/codex-customization.md) into the target project's effective instructions, preserving existing rules and overrides. A global Codex bridge can request the skill across projects, but project-specific constraints belong in each project.
+
+Start a fresh agent session. For explicit invocation in Codex, use:
+
+```text
+$agent-context-foundation Fix the reported regression and verify the affected behavior.
+```
+
+On the first authorized writable engineering task, the skill establishes or repairs the project's minimal root bridge and routing if needed. It reuses valid existing equivalents and does not create empty modules. Read-only tasks must not perform bootstrap writes.
+
+### Updating
+
+For a global installation:
+
+```bash
 npx skills check
 npx skills update agent-context-foundation -g
-
-# For an installation scoped only to the current repository:
-npx skills add TheBaiter/agent-context-foundation -a codex
-npx skills update agent-context-foundation -p
 ```
 
-Merge the short [Codex standing bridge](skills/agent-context-foundation/references/templates/codex-customization.md) into the existing `~/.codex/AGENTS.md` or the target repository `AGENTS.md`, without replacing other rules or an effective `AGENTS.override.md`. A global file affects Codex sessions on that machine; a repository file affects that project. Use a **new session** to check that both the standing instructions and the updated skill are visible. A GitHub update alone does not update any user's installation.
+For a project installation, use the supported project-scoped update or re-add the named skill. If an old lock points to the former root skill path, re-add rather than editing hashes manually. Check the installed package and effective project instructions; a source update does not rewrite downstream bridges or hooks. Review and merge changes with the project owner, then start a fresh session.
 
-For other coding agents, use their supported persistent-instruction files and skill installation scope; behavior varies by host. **No skill text alone can guarantee implicit activation in every agent.**
+## How it works
 
-### Project instruction layout
+```mermaid
+flowchart TD
+    A[Authorized task] --> B[Project instructions and scope]
+    B --> C[Select matching context and execution level]
+    C --> D[Smallest complete change]
+    D --> E[Verify behavior and regressions]
+    E --> F[Reconcile relevant knowledge and task evidence]
+```
 
-- `AGENTS.md`: startup instructions recognized by Codex (root/scoped or global).
-- `Agent/README.md` and `Agent/INDEX.md`: concise project-specific entry and required task/stage routing (or existing equivalents); detailed rules live at their owners.
-- `Agent/error-memory/INDEX.md`: short pointers to verified agent mistakes, with the task or evidence anchor as owner of detail.
-- `skills/agent-context-foundation/agents/openai.yaml` in **this skill repo**: optional skill UI metadata, not your project's instruction folder.
-- `.agents/skills/`: one recognized repository-level skill installation location.
+The skill is the decision and routing layer. Detailed rules live in focused [references](skills/agent-context-foundation/references/), loaded only when applicable. A matching required route is mandatory; missing binding guidance blocks the affected action, not unrelated safe work.
 
-**Bootstrap for writable target repositories:** check root `AGENTS.md` first. If missing, create it with the [standing bridge](skills/agent-context-foundation/references/templates/codex-customization.md). If present, merge only the missing bridge without deleting local rules or generated sections. Make it route to `Agent/README.md` and `Agent/INDEX.md` or an established equivalent. If the project has neither of those nor an equivalent, create the minimal two files. `AGENTS.md` is a file in the project root; `Agent/` is a folder for project context. This initialization is part of the **first writable engineering task**, not merely optional documentation work. If the agent cannot write, report the blocker and don't claim it was installed. Do not scan every issue/history just to bootstrap.
+### Execution levels
 
-### Smallest complete change and Ponytail
+| Level | Appropriate for | Expected depth |
+| --- | --- | --- |
+| Lightweight | Narrow low-risk edits or reviews | Relevant instructions, targeted check, concise result. |
+| Development | Features, behavior changes and nontrivial fixes | Scope, diagnosis, plan, implementation and regression checks. |
+| Critical | Material security, authorization, persistence, migrations or contract risk | Explicit boundaries, positive and negative checks, staged risk review and independent revalidation when available. |
 
-For repository code, prefer reusing an existing implementation, changing the least necessary surface, and including affected callers/tests/security boundaries. Minimal diff is not an excuse to leave a half-working feature. This aligns with [Ponytail](https://github.com/DietrichGebert/ponytail), a separate optional skill; it is **not a dependency** of Agent Context Foundation.
+All levels preserve authorization, project policy, required routes and truthful verification. Escalate when the scope or risk changes.
+
+### Project structure
+
+Use the project's existing instruction layout. If a new foundation is required, the minimal shape is:
+
+```text
+your-project/
+├── AGENTS.md
+└── Agent/
+    ├── README.md
+    └── INDEX.md
+```
+
+The root bridge holds mandatory standing rules. The index routes tasks to their actual owners. Add memory, project maps, planning conventions or checklists only when concrete project needs justify them.
+
+Routine use of an existing tool, including data writes, delegated work and resumed operations, stays in its operational domain. It does not automatically trigger engineering bootstrap or shared memory.
+
+## Project memory
+
+Memory belongs to the **authorized target project**, not the model's chat, the installed skill directory or the skill's upstream repository.
+
+The skill separates three kinds of information:
+
+| Information | Where it belongs |
+| --- | --- |
+| Current task and one-off errors | Existing task record or authorized evidence. |
+| Reusable verified lessons | Project memory or an existing technical safeguard. |
+| Mandatory constraints | Effective project instructions and authorized contracts. |
+
+A lesson records its scope, applicability, prevention and evidence. Before using it, check whether its conditions still hold. Reevaluate only affected lessons when architecture, dependencies, contracts or workflows change. Keep, narrow, retire or revalidate according to evidence; age alone is not a reason to remove it.
+
+Resolved one-off repairs do not automatically become permanent memory. Preserve meaningful unresolved errors or required checks only when continuity is needed. Prefer existing tests and validation over redundant prose, and never weaken binding rules in the name of memory cleanup.
+
+An issue is optional. Open one only through the [issue creation gate](skills/agent-context-foundation/references/task-traceability.md) for justified, authorized tracking. The [memory lifecycle](skills/agent-context-foundation/references/modules/error-memory.md) defines the exact promotion, review and retirement rules.
+
+Project policy controls whether knowledge is shared through version control or kept locally. No automatic publication, ignore-rule changes or cross-project copying.
+
+### Distribution and ownership
+
+```text
+agent-context-foundation/          # upstream development repository
+├── README.md
+├── AGENTS.md                     # development instructions
+├── Agent/                        # upstream maintenance context only
+├── evals/
+├── tests/
+└── skills/
+    └── agent-context-foundation/ # distributable skill
+        ├── SKILL.md
+        ├── agents/
+        ├── references/
+        └── integrations/
+```
+
+Only the named skill package is intended for installation. Root development instructions, maintenance memory, evaluations, tests and local development hooks are not consumer context.
+
+Treat the installed skill as a read-only instruction source during ordinary project work. Resolve memory destinations relative to the authorized target project, never relative to the skill file. If a destination cannot be established safely, report the limitation rather than writing into the skill or another repository. The upstream repository's own context is used only when explicitly working on that repository. Use the [temporary workspace rules](skills/agent-context-foundation/references/modules/temporary-workspace.md) for disposable artifacts; they are not a second task or memory store.
+
+## Examples
+
+| Request | Expected behavior |
+| --- | --- |
+| Fix a typo in a known file. | Targeted inspection and check; no unnecessary issue or permanent memory. |
+| Correct a recurring regression. | Verify the repair and update the existing preventive owner if it remains useful. |
+| Replace a persistence mechanism. | Preserve contracts and reevaluate only affected historical lessons. |
+| Use an existing CLI to save results. | Follow its operational instructions, without automatic engineering context or memory. |
+| Resume interrupted development. | Recover the authorized task record and relevant project evidence. |
+
+## Compatibility and limitations
+
+The package uses the [Agent Skills format](https://agentskills.io/specification). Its core rules are independent of programming language, framework and tracker. Codex has an explicit standing bridge and optional [lifecycle adapter](skills/agent-context-foundation/integrations/codex/README.md). Other hosts require their own supported instruction and skill-discovery mechanisms.
+
+- Installing a skill does not guarantee implicit selection or compliance. Verify actual loading and actions in a fresh session.
+- Hooks are opt-in, host-specific and advisory. The Codex adapter uses local disposable Git fingerprints; it does not write project memory, collect prompts or prove that tests ran.
+- No universal Git, approval, deployment or authentication policy is imposed. Existing project requirements retain authority.
+- A separate skill such as [Ponytail](https://github.com/DietrichGebert/ponytail) may complement the foundation; it is not a dependency.
+
+## Development
+
+The [foundation principles](skills/agent-context-foundation/references/foundation-principles.md) and [migration rules](skills/agent-context-foundation/references/modules/migration.md) govern changes to the skill. Preserve mandatory obligations, update canonical owners, and measure the affected default context rather than shrinking files at the expense of behavior.
+
+Run the local test suite from the upstream repository root (Python 3 and Git required for adapter tests):
 
 ```bash
-# Optional: install Ponytail independently for Codex
-npx skills add DietrichGebert/ponytail -g -a codex --skill ponytail
+python -B -m unittest discover -s tests -v
 ```
 
-### Trigger and behavior checks
+See [evaluation guidance](evals/README.md) and the [activation case catalog](evals/activation-cases.csv) for behavioral scenarios. The offline checker validates normalized, independently observed traces; synthetic tests and static checks do not establish actual host compliance.
 
-See `evals/activation-cases.csv` for prompts that should select the skill and negative controls for unrelated tasks. Evaluate in fresh installed-agent sessions: distinguish *skill listed*, *skill actually loaded*, and *behavior followed*. The offline `evals/check_trace.py` checks normalized observed action traces for selected scenarios (see `evals/README.md`); it is not a host recorder or agent runner. Static metadata checks **cannot prove** runtime activation; if selection fails, keep the standing `AGENTS.md` baseline and report the miss rather than claiming success.
+Fresh-host activation, cross-session behavior and Windows integration remain explicit acceptance checks. Contributions should respect [repository instructions](AGENTS.md); do not use GitHub Actions or add issues for resolved work simply to document it.
 
-## Core Model
-
-```text
-SKILL.md
-  -> decide what the task needs
-  -> establish the task boundary from the request and minimum relevant source
-  -> read a specific issue only if a trigger exists
-  -> read each required task/stage module before its action
-  -> load one specific template only if output must be generated
-  -> apply the minimum coherent change
-  -> validate
-  -> update task trace
-```
-
-The skill follows these principles:
-
-- minimum viable context,
-- progressive disclosure,
-- canonical ownership,
-- evidence-based module creation,
-- scoped/local instructions,
-- verified memory promotion,
-- staleness and retirement,
-- exact verification anchors,
-- durable task traceability,
-- task-boundary checks without routine issue-history retrieval,
-- separation of capability access from authentication and persistence,
-- positive/negative/regression checks across modes and integrations,
-- issue-optional correction and verified closure for meaningful agent errors,
-- active problem history owned by the authoritative task instead of repository context,
-- staged diagnosis/planning/implementation/revalidation for non-trivial fixes,
-- no universal Git/review policy,
-- repository language/encoding preservation,
-- one temporary workspace for disposable QA/visual/debug artifacts.
-
-## Execution levels
-
-Choose the lightest level consistent with actual risk: **lightweight** for narrow low-risk edits, **development** for behavior changes and nontrivial repairs, **critical** for material security, persistence, authorization, migrations or contract risk. Escalate if scope/risk grows. All levels preserve standing policy, matching routes, verification and honest blockers; only planning, review and handoff depth varies.
-
-## Operational By Default
-
-When the skill applies, its relevant rules are meant to be executed.
-
-A route is conditional, not optional: once the task or stage matches, read its complete required owner or precise section before acting and apply its rules. Never skip a matching read for context pressure; re-read changed governing instructions before affected actions. Honor full-file requirements and authorized read-only domain exclusions. Use the ten-rule standing bridge as a starting point, preserve actual project restrictions, and inspect real read traces in fresh-host evaluations. Re-evaluate at task/scope changes and closeout; do not read unrelated modules. Missing binding guidance blocks the affected action; recover missing optional context from authoritative source. Keep global safety and authorization gates in the standing file, even if skill selection fails.
-
-For compaction, [the migration module](skills/agent-context-foundation/references/modules/migration.md) requires an old-to-new obligation map, preserved conditions/exceptions and mandatory read triggers, verified references and effective host/default-read budget. Do not retire unresolved rules or shrink for a numerical target. Use existing owners, not a fixed folder per stage.
-
-The agent should not turn executable rules into "recommendations" or "things to consider" when it has authority to apply them directly. Recommendations are reserved for genuinely optional improvements or real user/project decision boundaries.
-
-The final report should describe what was applied, skipped, blocked, or not applicable.
-
-## Why
-
-Agent documentation often grows into a second codebase: large entry files, duplicated rules, stale memory, generic checklists, and historical logs that every future task pays to read.
-
-This skill tries to prevent that.
-
-A supported capability is not automatically generated. A module exists only when repository evidence shows that it reduces future risk, confusion, or rediscovery.
-
-The correct result may be no documentation change. When editing instructions, apply the [growth review](skills/agent-context-foundation/references/modules/foundation.md): update existing owners, avoid duplicate files, measure the affected default read and file count, justify growth, and review at 75% of a known effective standing limit. This is a review trigger, not a hard size cap or a reason to discard obligations.
-
-## Minimum Foundation
-
-Preserve an existing valid agent instruction standard such as root or nested `AGENTS.md`.
-
-If a new routed `Agent/` foundation is actually needed, start with only:
-
-```text
-Agent/
-  README.md
-  INDEX.md
-```
-
-Additional modules exist only when justified by the project; once a task/stage trigger matches an existing required route, its rules are mandatory.
-
-Examples:
-
-```text
-project-map.md   -> owner or entrypoint discovery is repeatedly expensive
-error-memory/    -> verified reusable failure knowledge exists
-tools/           -> a repeated procedure is fragile or mechanical
-summaries/       -> a complex area is repeatedly reconstructed
-planning/        -> durable project-specific planning conventions exist
-project-rules.md -> project-wide non-obvious constraints exist
-checklists/      -> specialized recurring verification is needed
-```
-
-Do not create empty folders, hypothetical error categories, or documentation merely because a template exists.
-
-## Context Budget And Task Boundaries
-
-The default is the current request + relevant local agent instructions + narrow code/contract owner. Do not automatically read issues, their comments, linked tasks, every module or an entire repository. **Only consult a specific issue when directly named, needed to resolve a real contradiction/dependency, or relevant to a confirmed error.** Stop context retrieval once the requested behavior, owner and validation route are clear.
-
-For complex cross-mode work, use `references/task-boundaries.md` selectively. Keep access distinct from login, external authorization and data persistence: a guest mode without cloud saving can still allow catalog browsing or safely scoped temporary integration when the actual contract permits it. Verify allowed and denied behavior plus adjacent regressions.
-
-## Verification and proof of work
-
-Every code, example and demo must be checked against the requested outcome before being reported as working. Review the actual diff and run appropriate behavior/regression tests; provide exact commands/results, not assumed success. For visual UI demonstrations, **open the actual running screen and share a genuine screenshot of the observed state** when runtime and capture tooling are available. If the user requires screenshot evidence for another test, capture the real test result when supported. A code screenshot or generated mockup is not evidence that the UI worked. If tools cannot run or capture the required state, report what remains unverified and leave the relevant task or verification pending instead of claiming completion.
-
-## Project Memory: Capture During Work, Learn At Closeout
-
-The desired memory is **stored within each project**, not inside a model's chat. It can be versioned in Git for sharing across models, agents and contributors, or remain local-only through project-controlled `.gitignore` rules. The skill never changes the project's sharing policy on its own.
-
-- **Startup:** root/scoped `AGENTS.md` routes to `Agent/README.md` and `Agent/INDEX.md`; briefly skim the applicable compact error index and routed `pending/INDEX.md` once (do not load shared engineering memory for a project domain that explicitly excludes it); read only relevant evidence-linked Markdown files. Do not load entire case histories.
-- **During work:** keep planned features, improvements and ordinary unfinished implementation in their existing task record. Capture meaningful mistakes (including user corrections) in the task trace. Promote only verified reusable prevention directly; one-off repairs stay in task history; persist unresolved errors/required checks needing continuity in `pending/`, one row per grouped file. Every pending uses a real task/evidence anchor; an issue is optional. Fix in scope first; apply the [issue creation gate](skills/agent-context-foundation/references/task-traceability.md) before opening any new issue. Skip harmless retries; never publish private details.
-- **Closeout:** review all of this task's pending errors, group duplicates and related checks, remove backlog-only copies once the owning task preserves the work, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Remove resolved files and index rows after preserving useful evidence; retain only genuinely unresolved checks with status, task/evidence anchor, owner, last review and next check. Legacy PENDING.md can be a short compatibility pointer after migration. Check affected lessons against current conditions before applying them; revise or retire obsolete lessons with recoverable evidence, never weaken binding rules. Review current/affected entries; inherited batches only for relevant risk, growth or explicit maintenance; audits reconcile the whole applicable ledger. Disclose gaps; no empty verbal promise of memory.
-- **Cross-session:** a new model/agent reads the project's files. Gitignored files persist only in the same workspace; shared memory requires commit/push or equivalent synchronization.
-
-See [the error-memory module](skills/agent-context-foundation/references/modules/error-memory.md) for exact lifecycle and privacy limits.
-
-### Diagnose missing activation
-
-The `AGENTS.md` in this skill's GitHub repository does **not** apply to its consumers. The target project needs its own root standing bridge, and an actually installed **current** copy of the skill. Project-vendored `.agents/skills/agent-context-foundation/SKILL.md` can remain stale even when this repository's `main` changes.
-
-Verify these separately in a fresh agent session: (1) the host read effective root/global `AGENTS.md` and routed into project `Agent/`; (2) the exact installed/selected skill content matches `main` (check the project copy and `skills-lock.json`, not just the remote README); and (3) a user-correction scenario writes project memory, verifies the repair and consolidates it at closeout. `evals/activation-cases.csv` provides positive/negative examples. Static frontmatter checks do not prove implicit selection.
-
-A remote Git commit does not update local Codex installations or already vendored project skill copies. Update them through the supported skill manager and restart the agent session; do not claim automatic startup without runtime evidence.
-
-## Repository Architecture
-
-```text
-AGENTS.md                         # development instructions for this repo
-Agent/                            # development memory and routing
-.codex/                           # optional local development pilot
-README.md                         # repository documentation
-evals/                            # agent activation scenarios
-tests/                            # adapter unit tests
-skills/
-  agent-context-foundation/       # sole distributable package
-    SKILL.md
-    agents/openai.yaml
-    references/
-      foundation-principles.md
-      task-traceability.md
-      task-boundaries.md
-      modules/
-      templates/
-    integrations/codex/          # optional adapter and example configuration
-```
-
-The skill manager installs the contents of `skills/agent-context-foundation/`, not this repository's development context. Internal skill reference paths are relative to that package. The root README, AGENTS.md, Agent/, .codex/, evals/ and tests/ are not part of the distribution. Do not create another SKILL.md at the repository root.
-
-## Progressive Loading
-
-`SKILL.md` is the decision engine.
-
-It should be enough to determine which module, if any, applies. The project's INDEX routes actual task/stage owners; read applicable files before their actions, not all at startup.
-
-Examples:
-
-- creating or repairing the base route -> read `references/modules/foundation.md` (only if routing is actually defective),
-- recurring failure knowledge -> read `references/modules/error-memory.md`,
-- migration/compaction -> read `references/modules/migration.md`,
-- project-specific planning conventions -> read `references/modules/planning.md`,
-- uncertain feature boundaries crossing guest/auth/API/persistence modes -> read `references/task-boundaries.md` only if necessary.
-
-Only after the module decides that output is needed should the agent load the corresponding template.
-
-Do not load every reference or template up front.
-
-## Temporary Agent Workspace
-
-Reuse the repository's existing temporary workspace when one already exists. Otherwise use a single root:
-
-```text
-.agent-temp/
-```
-
-Put disposable screenshots, visual QA captures, temporary reports, logs, scratch files, exports, and intermediate artifacts there instead of scattering them across the repository.
-
-Task planning and traceability do not belong there. If a temporary artifact becomes durable, move it to its canonical project location before closing the task.
-
-## Error Memory
-
-Use an existing `Agent/error-memory/INDEX.md` or equivalent for one-line references to useful verified prevention, with conditions of applicability, with a real task/commit/test anchor, short cause and prevention. Create it when the first meaningful agent error warrants a pointer; do not create empty category trees. Keep the repair narrative in the task trace; close an existing issue only on verified repair, and preserve the short pointer after closure while useful. Long reusable cases are evidence-driven and optional; do not preload them.
-
-## Language And Encoding
-
-Preserve the repository's established language and encoding.
-
-Use UTF-8 when no explicit portability constraint exists.
-
-Use ASCII-only only when a real toolchain, terminal, integration, or portability requirement justifies it.
-
-## Git And Project Policy
-
-The skill does not impose a universal branch, draft PR, merge, review, approval, credential, or deployment workflow.
-
-Those rules belong to the repository or to an evidence-backed project-rules module.
-
-## Manual invocation
-
-The canonical skill name is `$agent-context-foundation`. Explicit invocation remains available when implicit matching misses; the persistent bridge is the primary way to request it on every engineering task. Routine tool use follows the selected operational route, including writes and handoffs.
-
-## Self-Audit
-
-The skill should apply its own principles to itself.
-
-A healthy version should have:
-
-- a compact `SKILL.md`,
-- focused modules,
-- small templates,
-- no duplicated policy ownership,
-- no obsolete active routes,
-- no hypothetical module structure,
-- no universal project-specific rules,
-- task history separated from durable memory,
-- active problem history stored in the authoritative task rather than duplicated into repository context,
-- verified errors referenced by short Agent error-memory pointers, without mandatory issues,
-- no systematic issue reading for ordinary work,
-- a real root `AGENTS.md` standing bridge in every writable target repo, merged with local rules,
-- explicit fresh validation and genuine visual/test evidence when applicable,
-- user-discovered agent oversights recorded as agent errors, not discarded as comments.
-
-The skill should become easier to extend by adding a module without making `SKILL.md` grow into a manual again.
+Report reproducible defects with the relevant host, installed version, expected behavior and observed evidence. See [existing issues](https://github.com/TheBaiter/agent-context-foundation/issues) for actionable tracked work.

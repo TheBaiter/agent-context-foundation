@@ -6,7 +6,7 @@ Read before instruction edits, growth review, or foundation creation, repair or 
 
 Preserve the repository's established instruction standard when it is valid. Root or nested `AGENTS.md`, local instruction files, or another existing convention may already be the correct authority.
 
-For a writable repository engineering task, **ensure a root `AGENTS.md` file exists as a standing bridge** to the project's applicable `Agent/README.md` and `Agent/INDEX.md` (or an existing equivalent). If absent, create the minimal root file before product changes. If present, merge only the missing bridge and preserve generated/scoped rules. Create a new `Agent/` README and INDEX only when no usable equivalent exists; do not create empty categories. If edits are unavailable, report the exact blocker, do permissible work, and never claim the bridge was installed. Do not bulk-read issue histories for this bootstrap.
+Resolve the authorized target project's root independently of the installed skill path; bootstrap only inside that project, never into the installed package or another repository. For a writable repository engineering task, **ensure a root `AGENTS.md` file exists as a standing bridge** to the project's applicable `Agent/README.md` and `Agent/INDEX.md` (or an existing equivalent). If absent, create the minimal root file before product changes. If present, merge only the missing bridge and preserve generated/scoped rules. Create a new `Agent/` README and INDEX only when no usable equivalent exists; do not create empty categories. If edits are unavailable, report the exact blocker, do permissible work, and never claim the bridge was installed. Do not bulk-read issue histories for this bootstrap.
 
 ## Minimum
 
