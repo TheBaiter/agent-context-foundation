@@ -64,7 +64,9 @@ class HookTests(unittest.TestCase):
         (memory / 'pending' / 'INDEX.md').write_text('# Pending\n', encoding='utf-8')
         current = self.invoke('SessionStart')['hookSpecificOutput']['additionalContext']
         self.assertIn('Agent/error-memory/pending/INDEX.md', current)
-        self.assertIn('real owning issue', current)
+        self.assertIn('issue optional', current)
+        self.assertIn('issue creation gate', current)
+        self.assertNotIn('real owning issue', current)
         self.assertNotIn('Legacy pending ledger', current)
         self.assertFalse((self.root / '.agent-temp').exists())
 

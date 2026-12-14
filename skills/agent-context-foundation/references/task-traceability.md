@@ -39,13 +39,15 @@ If an error needs tracking but no issue system exists, use the smallest durable 
 
 Do not require a new issue or a search through existing issues merely because work is multi-step. Reuse a task/issue when supplied by the user, required by project process, or needed to resume a substantial tracked effort.
 
-When the **agent makes a confirmed meaningful error** (wrong implementation, regression, invalid assumption with product impact, or avoidable procedural mistake), create a focused issue in the existing tracker unless one already owns that same error. Document the error and correction through verified closure. Concrete defects discovered while working should likewise use the project's issue convention; avoid tickets for harmless transient retries or unrelated hypotheticals.
+**Issue creation gate (mandatory before any new issue):** An issue tracks actionable work, not the fact that an error happened. Confirm evidence, impact, remaining work and authority. Resolve in-scope defects and verify them in the current task when feasible; do not create an issue for completed work, routine corrections, harmless retries, speculative improvements or minor observations. Record meaningful mistakes and prevention in project memory with task/commit/test evidence. Reuse an existing owning task/issue; search narrowly for duplicates only when tracking is justified.
+
+Create a new issue only if the user explicitly requests that issue or an applicable project rule/explicit delegated tracking authority requires it AND a concrete, material, actionable problem remains (e.g. blocked repair, independent follow-up, security risk, required verification or handoff). An explicit request to create a historical record is an exception; mark it resolved if verified, never falsely open. If material unresolved work exists but creation authority or value is uncertain, ask the user whether to track it; meanwhile retain a concise authorized pending note, continue independent work and report the risk. Do not ask about trivial or resolved work. Never create an issue merely to satisfy memory, planning, evaluation, or documentation.
 
 For trivial local edits, rely on the change and concise completion notes; no ceremony.
 
 ## Discovered Problem Workflow
 
-A confirmed meaningful agent-caused problem should have one authoritative issue/task from discovery through validated closure, but need not force a history search when the issue identifier is already known.
+A confirmed meaningful agent-caused problem should have one authoritative task trace from discovery through validated closure (existing issue, current task, commit/PR or authorized local note). Apply the issue creation gate; no history search when the owner is already known.
 
 Reuse an existing record when it already owns the same problem. Do not create duplicate issues just to satisfy process.
 
@@ -92,7 +94,7 @@ If repository-local discoverability is genuinely useful, keep only the smallest 
 
 Do not mirror the issue body, diagnosis, plan, progress log, or validation history next to the pointer.
 
-After validated resolution, keep a **single-line pointer** to an agent-caused confirmed error in the canonical `Agent/error-memory/INDEX.md` (or existing equivalent) while it helps avoid repeating the mistake: issue ID, brief symptom/cause and prevention. The detailed resolution remains in the closed issue. Remove obsolete pointers and merge duplicates rather than appending indefinitely.
+After validated resolution, keep a **single-line pointer** in the canonical `Agent/error-memory/INDEX.md` (or equivalent) while it helps avoid repeating a confirmed agent error: task/commit/test anchor, brief symptom/cause and prevention. An existing issue may supply evidence; otherwise the current task or commit/PR suffices. Remove obsolete pointers and merge duplicates rather than appending indefinitely.
 
 A full standalone error-memory case is optional; promote it only for verified reusable lessons. The one-line index pointer is not a second issue log and must not contain status histories or long narratives.
 
@@ -110,7 +112,7 @@ Use distinct checkpoints with one concrete objective at a time:
 6. **Revalidate** — perform a fresh verification pass against the original problem, success criteria, and likely regressions.
 7. **Close or hand off** — close only when implementation and required verification are complete; otherwise leave the record open with the exact next action.
 
-These checkpoints may happen in one working session and in one issue, but they should remain distinguishable in the trace.
+These checkpoints may happen in one working session and in the current task trace; an issue is not required.
 
 Do not treat a single monolithic analysis followed immediately by self-approval as equivalent to staged review for a non-trivial problem.
 
@@ -118,9 +120,9 @@ Do not treat a single monolithic analysis followed immediately by self-approval 
 
 Prefer final validation by a different agent, reviewer, role, or person when one is available and the cost is reasonable.
 
-The validator should assess the implemented result against the issue's problem statement, scope, success criteria, evidence, and regression risks rather than merely agreeing with the implementation narrative.
+The validator should assess the implemented result against the task's problem statement, scope, success criteria, evidence, and regression risks rather than merely agreeing with the implementation narrative.
 
-When independent validation is unavailable, the implementing agent must perform a fresh validation pass separated from implementation. Re-read the issue criteria, inspect the resulting change as a reviewer would, rerun the relevant verification, and actively look for false closure, missing scope, regressions, or unsupported assumptions.
+When independent validation is unavailable, the implementing agent must perform a fresh validation pass separated from implementation. Re-read the task criteria, inspect the resulting change as a reviewer would, rerun the relevant verification, and actively look for false closure, missing scope, regressions, or unsupported assumptions.
 
 Record who or what performed the revalidation and the evidence used.
 
@@ -206,7 +208,7 @@ Summarize large logs instead of pasting them unless raw text is necessary eviden
 
 ## Failures
 
-Record agent mistakes in their dedicated existing/new issue when they have material impact; include symptom, cause (or unknown), fix, verification, prevention and commit. Routine tool retries do not each need their own issue.
+Record meaningful agent mistakes in the current task trace and memory; include symptom, cause (or unknown), fix, verification, prevention and commit. Apply the issue creation gate to remaining work.
 
 Record a failed approach in an existing task only when it:
 
@@ -219,7 +221,7 @@ Record a failed approach in an existing task only when it:
 
 Capture attempt, result, cause if known, learning, and next action.
 
-Keep a one-line issue pointer in `Agent/error-memory/INDEX.md` for a confirmed agent-caused error after resolution while relevant. Promote a detailed failure case only if independently verified and reusable.
+Keep a one-line evidence pointer in `Agent/error-memory/INDEX.md` for a confirmed agent-caused error after resolution while relevant. Promote a detailed failure case only if independently verified and reusable.
 
 ## Planning Boundary
 
@@ -235,7 +237,7 @@ Follow the repository's own Git/review/merge policy.
 
 The foundation must not invent universal draft, merge, or task-switch rules.
 
-Issue-first traceability does not imply GitHub specifically; use the repository's authoritative tracker.
+Task traceability does not require an issue; use the repository's authorized records.
 
 ## Memory Boundary
 
@@ -247,10 +249,10 @@ Do not use durable memory as a shadow issue tracker. While a problem is active, 
 
 At validated closure:
 
-1. Complete the issue's symptom/cause/repair/tests/commit and close it; leave unverified errors open with the next check.
+1. Complete the task trace with symptom/cause/repair/tests/commit. Update and close an existing issue only when verified; keep genuinely unverified work pending with the next check, without manufacturing a ticket.
 2. Update one compact `Agent/error-memory/INDEX.md` pointer for a confirmed agent error, even after closure if still preventive.
 3. Promote a longer reusable lesson only when verified and worth its context cost.
-4. Retire stale pointers and keep chronology inside the issue.
+4. Retire stale pointers and keep chronology inside the authoritative task trace.
 
 ## Handoff
 
@@ -279,7 +281,7 @@ Before marking complete, record:
 - relevant commits/PRs,
 - durable knowledge promoted, or explicitly none.
 
-For an agent-caused error, confirm the issue states what failed, why (if known), how it was fixed, what was actually tested, and the pointer in Agent error memory. Close only after necessary checks succeed.
+For a meaningful agent-caused error, confirm the task trace states what failed, why (if known), how it was fixed, what was actually tested, and the pointer in Agent error memory. Close any existing issue only after necessary checks succeed; do not create one at closeout just to document the repair.
 
 ## Compact Fallback Template
 

@@ -24,7 +24,7 @@ Before any instruction edit, read `references/modules/foundation.md` for the man
 
 ## 3. Learn during work
 
-When the project's engineering memory lifecycle applies, read `references/modules/error-memory.md` before recording a meaningful mistake, user correction or missing required verification. Planned work stays in its owning issue, not pending memory. Immediately capture the meaningful error using an existing issue-linked pending file or one concise new file and index row; group related checks without losing criteria. Verify real issue ownership; if access or safe publication is blocked, use an authorized private task note and disclose the blocker. No private details or harmless retries in shared memory.
+When the project's engineering memory lifecycle applies, read `references/modules/error-memory.md` before recording a meaningful mistake, user correction or missing required verification. Resolve confirmed in-scope problems completely when feasible. Read `references/task-traceability.md` before deciding whether to create an issue; no new issue by default, including for resolved errors. Planned work stays in its existing task record, not pending memory. Immediately capture meaningful errors in a concise existing/new pending file and index row with a real task/evidence anchor (issue optional); group related checks. Use authorized private evidence when publication is unsafe. No private details or harmless retries in shared memory.
 
 For a recurring mistake, check why the previous prevention was not loaded, correct or applied. Improve the existing rule/test instead of duplicating it. Escalate a repeated mechanical failure to a tool only with evidence.
 
@@ -41,7 +41,7 @@ For a recurring mistake, check why the previous prevention was not loaded, corre
 
 Re-read the applicable pending index; open only selected cases. Review all current-task entries plus up to five relevant or oldest actionable inherited entries; explicit audits reconcile the entire applicable queue in batches. If entries need review, read `references/modules/error-memory.md` before disposition. Follow its verified, duplicate, backlog-only, superseded and blocked handling; preserve evidence, retire only eligible entries and never discard unresolved work for size.
 
-Read back affected files/index rows and verify issue links, parity and persisted prevention. Do not close a shared issue with required checks outstanding. Report actual changes, tests, consolidated entries and blockers. A chat promise is not persisted memory.
+Read back affected files/index rows and verify task/evidence anchors, parity and persisted prevention. Do not close a shared issue with required checks outstanding. Report actual changes, tests, consolidated entries and blockers. A chat promise is not persisted memory.
 
 ## References required when applicable
 
@@ -51,6 +51,7 @@ Use this trigger table before the relevant stage. A matching route is mandatory;
 | --- | --- |
 | Missing foundation route or instruction growth review | `references/modules/foundation.md` |
 | Expensive owner discovery | `references/modules/project-map.md` |
+| Issue creation decision or meaningful task tracking/handoff | `references/task-traceability.md` |
 | Meaningful errors, corrections, pending verification or closeout in an authorized memory lifecycle | `references/modules/error-memory.md` |
 | Repeated fragile procedure | `references/modules/tools.md` |
 | Repeated cross-cutting rediscovery | `references/modules/summaries.md` |

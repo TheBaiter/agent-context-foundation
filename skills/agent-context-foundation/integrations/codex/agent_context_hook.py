@@ -110,8 +110,8 @@ def context(root: Path) -> str:
         "instructions before affected actions. Skip only unrelated routes. "
         "Use Agent/error-memory/ or its domain equivalent and pending/INDEX.md only "
         "when authorized by the applicable project memory lifecycle. In that case "
-        "record meaningful errors, including corrections, with a real owning issue "
-        "and verify/consolidate at closeout. Never read or write excluded shared "
+        "record meaningful errors with real task/evidence anchors (issue optional); "
+        "apply the issue creation gate and verify/consolidate at closeout. Never read or write excluded shared "
         "memory in read-only operational domains. Do not claim SKILL.md was loaded "
         "unless it actually was."
     )

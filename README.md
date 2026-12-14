@@ -42,7 +42,7 @@ For other coding agents, use their supported persistent-instruction files and sk
 
 - `AGENTS.md`: startup instructions recognized by Codex (root/scoped or global).
 - `Agent/README.md` and `Agent/INDEX.md`: concise project-specific entry and required task/stage routing (or existing equivalents); detailed rules live at their owners.
-- `Agent/error-memory/INDEX.md`: short pointers to verified agent mistakes, with the issue as owner of detail.
+- `Agent/error-memory/INDEX.md`: short pointers to verified agent mistakes, with the task or evidence anchor as owner of detail.
 - `skills/agent-context-foundation/agents/openai.yaml` in **this skill repo**: optional skill UI metadata, not your project's instruction folder.
 - `.agents/skills/`: one recognized repository-level skill installation location.
 
@@ -89,7 +89,7 @@ The skill follows these principles:
 - task-boundary checks without routine issue-history retrieval,
 - separation of capability access from authentication and persistence,
 - positive/negative/regression checks across modes and integrations,
-- issue-based correction and closure for confirmed meaningful agent errors,
+- issue-optional correction and verified closure for meaningful agent errors,
 - active problem history owned by the authoritative task instead of repository context,
 - staged diagnosis/planning/implementation/revalidation for non-trivial fixes,
 - no universal Git/review policy,
@@ -154,15 +154,15 @@ For complex cross-mode work, use `references/task-boundaries.md` selectively. Ke
 
 ## Verification and proof of work
 
-Every code, example and demo must be checked against the requested outcome before being reported as working. Review the actual diff and run appropriate behavior/regression tests; provide exact commands/results, not assumed success. For visual UI demonstrations, **open the actual running screen and share a genuine screenshot of the observed state** when runtime and capture tooling are available. If the user requires screenshot evidence for another test, capture the real test result when supported. A code screenshot or generated mockup is not evidence that the UI worked. If tools cannot run or capture the required state, report what remains unverified and leave the relevant task/issue pending instead of claiming completion.
+Every code, example and demo must be checked against the requested outcome before being reported as working. Review the actual diff and run appropriate behavior/regression tests; provide exact commands/results, not assumed success. For visual UI demonstrations, **open the actual running screen and share a genuine screenshot of the observed state** when runtime and capture tooling are available. If the user requires screenshot evidence for another test, capture the real test result when supported. A code screenshot or generated mockup is not evidence that the UI worked. If tools cannot run or capture the required state, report what remains unverified and leave the relevant task or verification pending instead of claiming completion.
 
 ## Project Memory: Capture During Work, Learn At Closeout
 
 The desired memory is **stored within each project**, not inside a model's chat. It can be versioned in Git for sharing across models, agents and contributors, or remain local-only through project-controlled `.gitignore` rules. The skill never changes the project's sharing policy on its own.
 
-- **Startup:** root/scoped `AGENTS.md` routes to `Agent/README.md` and `Agent/INDEX.md`; briefly skim the applicable compact error index and routed `pending/INDEX.md` once (do not load shared engineering memory for a project domain that explicitly excludes it); read only relevant issue-linked Markdown files. Do not load entire case histories.
-- **During work:** keep planned features, improvements and ordinary unfinished implementation only in their owning issue. For meaningful mistakes (including user corrections) or concrete missing required verification, update the routed `pending/` folder; reuse matching files and group related checks, with one index row per file. Every pending links a verified real owning issue; reuse an existing issue when possible. Skip harmless retries; never publish private details.
-- **Closeout:** review all of this task's pending errors, group duplicates and related checks, remove backlog-only copies once the owning issue preserves the work, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Remove resolved files and index rows after preserving useful evidence; retain only genuinely unresolved checks with status, issue link, owner, last review and next check. Legacy PENDING.md can be a short compatibility pointer after migration. Triage a bounded batch of stale inherited entries when the ledger grows; explicit memory maintenance reconciles the whole ledger. Disclose gaps; no empty verbal promise of memory.
+- **Startup:** root/scoped `AGENTS.md` routes to `Agent/README.md` and `Agent/INDEX.md`; briefly skim the applicable compact error index and routed `pending/INDEX.md` once (do not load shared engineering memory for a project domain that explicitly excludes it); read only relevant evidence-linked Markdown files. Do not load entire case histories.
+- **During work:** keep planned features, improvements and ordinary unfinished implementation in their existing task record. For meaningful mistakes (including user corrections) or concrete missing required verification, update the routed `pending/` folder; reuse matching files and group related checks, with one index row per file. Every pending uses a real task/evidence anchor; an issue is optional. Fix in scope first; apply the [issue creation gate](skills/agent-context-foundation/references/task-traceability.md) before opening any new issue. Skip harmless retries; never publish private details.
+- **Closeout:** review all of this task's pending errors, group duplicates and related checks, remove backlog-only copies once the owning task preserves the work, verify root causes and repairs, then promote tested reusable prevention into one-line `INDEX.md` pointers with an appropriate issue/task/test anchor. Remove resolved files and index rows after preserving useful evidence; retain only genuinely unresolved checks with status, task/evidence anchor, owner, last review and next check. Legacy PENDING.md can be a short compatibility pointer after migration. Triage a bounded batch of stale inherited entries when the ledger grows; explicit memory maintenance reconciles the whole ledger. Disclose gaps; no empty verbal promise of memory.
 - **Cross-session:** a new model/agent reads the project's files. Gitignored files persist only in the same workspace; shared memory requires commit/push or equivalent synchronization.
 
 See [the error-memory module](skills/agent-context-foundation/references/modules/error-memory.md) for exact lifecycle and privacy limits.
@@ -231,7 +231,7 @@ Task planning and traceability do not belong there. If a temporary artifact beco
 
 ## Error Memory
 
-Use an existing `Agent/error-memory/INDEX.md` or equivalent for one-line references to confirmed agent errors, with issue number, short cause and prevention. Create it when the first meaningful agent error warrants a pointer; do not create empty category trees. Keep the full repair narrative in its issue, close only on verified repair, and preserve the short pointer after closure while useful. Long reusable cases are evidence-driven and optional; do not preload them.
+Use an existing `Agent/error-memory/INDEX.md` or equivalent for one-line references to confirmed agent errors, with a real task/commit/test anchor, short cause and prevention. Create it when the first meaningful agent error warrants a pointer; do not create empty category trees. Keep the repair narrative in the task trace; close an existing issue only on verified repair, and preserve the short pointer after closure while useful. Long reusable cases are evidence-driven and optional; do not preload them.
 
 ## Language And Encoding
 
@@ -266,7 +266,7 @@ A healthy version should have:
 - no universal project-specific rules,
 - task history separated from durable memory,
 - active problem history stored in the authoritative task rather than duplicated into repository context,
-- closed error issues referenced by short Agent error-memory pointers,
+- verified errors referenced by short Agent error-memory pointers, without mandatory issues,
 - no systematic issue reading for ordinary work,
 - a real root `AGENTS.md` standing bridge in every writable target repo, merged with local rules,
 - explicit fresh validation and genuine visual/test evidence when applicable,
