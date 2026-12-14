@@ -58,7 +58,7 @@ When engineering memory applies, re-read the pending index and reconcile current
 | Durable planning conventions | `references/modules/planning.md` |
 | Non-obvious project rules | `references/modules/project-rules.md` |
 | Specialized recurring checks | `references/modules/checklists.md` |
-| Codex customization | `references/modules/codex-customization.md` |
+| Codex bridge or customization | `references/modules/codex-customization.md` |
 | Disposable QA/debug artifacts | `references/modules/temporary-workspace.md` |
 
 Read matching owners before action; templates only for needed output. Reuse project temporary workspace or `.agent-temp/`; preserve only useful evidence. Memory sharing follows project policy.

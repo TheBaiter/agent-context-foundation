@@ -27,7 +27,7 @@ The skill aims to minimize the total cost of working correctly: context retrieva
 
 ## Installation
 
-Install the named skill using the [Skills CLI](https://github.com/vercel-labs/skills). The distributable entry point is [SKILL.md](skills/agent-context-foundation/SKILL.md).
+Install the named skill using the [Skills CLI](https://github.com/vercel-labs/skills) (requires Node.js/npm and access to this repository). See its [command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md). The distributable entry point is [SKILL.md](skills/agent-context-foundation/SKILL.md).
 
 For Codex, available across repositories:
 
@@ -60,7 +60,13 @@ npx skills check
 npx skills update agent-context-foundation -g
 ```
 
-For a project installation, use the supported project-scoped update or re-add the named skill. If an old lock points to the former root skill path, re-add rather than editing hashes manually. Check the installed package and effective project instructions; a source update does not rewrite downstream bridges or hooks. Review and merge changes with the project owner, then start a fresh session.
+For a project installation, run from the target project root:
+
+```bash
+npx skills update agent-context-foundation -p
+```
+
+Check available installations with `npx skills ls -a codex` (add `-g` for global installations). Review local changes before updating, and re-add the named skill when required. If an old lock points to the former root skill path, re-add rather than editing hashes manually. Check the installed package and effective project instructions; a source update does not rewrite downstream bridges or hooks. Review and merge changes with the project owner, then start a fresh session.
 
 ## How it works
 
@@ -103,7 +109,7 @@ Routine use of an existing tool, including data writes, delegated work and resum
 
 ## Project memory
 
-Memory belongs to the **authorized target project**, not the model's chat, the installed skill directory or the skill's upstream repository.
+Memory belongs to the **authorized target project**, not the model's chat or the installed skill directory. The upstream repository owns only its own maintenance context.
 
 The skill separates three kinds of information:
 
@@ -165,7 +171,7 @@ The package uses the [Agent Skills format](https://agentskills.io/specification)
 
 The [foundation principles](skills/agent-context-foundation/references/foundation-principles.md) and [migration rules](skills/agent-context-foundation/references/modules/migration.md) govern changes to the skill. Preserve mandatory obligations, update canonical owners, and measure the affected default context rather than shrinking files at the expense of behavior.
 
-Run the local test suite from the upstream repository root (Python 3 and Git required for adapter tests):
+Run the local test suite from the upstream repository root (Python 3.10+ and Git required for adapter tests):
 
 ```bash
 python -B -m unittest discover -s tests -v

@@ -34,6 +34,6 @@ The temporary workspace is disposable working state.
 
 Do not store authoritative task planning or traceability there. Meaningful task history belongs in the project's issue, ticket, task, plan, or equivalent tracker.
 
-If an artifact becomes durable, move it to its canonical project location before task completion.
+If an artifact becomes durable, move it to its canonical authorized project location before task completion. Remove disposable files created for the task when no longer needed; preserve required evidence and other sessions' artifacts. Do not delete unrelated, unowned or user files.
 
 When repository policy permits, ignore the temporary workspace as one unit instead of maintaining scattered ignore rules.

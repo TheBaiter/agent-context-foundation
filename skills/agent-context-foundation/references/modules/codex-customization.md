@@ -1,6 +1,6 @@
 # Codex Customization Module
 
-Read only when the user explicitly wants reusable Codex personalization for the repository.
+Read when establishing or repairing the authorized Codex standing bridge, or when the user explicitly wants reusable Codex personalization.
 
 Customization should be short and should point to the repository's active instruction entrypoint.
 

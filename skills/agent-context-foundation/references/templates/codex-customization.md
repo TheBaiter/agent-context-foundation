@@ -22,7 +22,7 @@ P0 always applies; P1 is mandatory startup; P2 is mandatory for matching tasks/s
 9. **Verification (P2):** Re-read affected rules/diff, verify behavior and adjacent regressions, report exact checks and genuine visual/test evidence when available. No false PASS or prohibited GitHub Actions.
 10. **Closeout (P2):** When engineering memory applies, review current/affected pending and lesson applicability; inherited batches only for relevant risk, growth or maintenance (all for audits), retain applicable prevention/evidence and genuine blockers; update/retire obsolete lessons via error-memory module, never bypass binding rules. Respect tracked/local memory policy; no verbal-only promises.
 
-Agent/ is mandatory entry and task routing, not a recursive read. Human README/history/examples/datasets are conditional unless a project rule requires them. Do not read/write shared memory excluded by an authorized read-only domain. Standing safety applies even when skill selection fails.
+Agent/ is mandatory entry and task routing, not a recursive read. Human README/history/examples/datasets are conditional unless a project rule requires them. Do not read/write shared memory excluded by the authorized operational domain, including ordinary tool writes. Standing safety applies even when skill selection fails.
 ```
 
 For an authorized compaction, follow `references/modules/migration.md` and verify the old-to-new obligation mapping, required routes and host budget before retirement. Do not install the full skill text in `AGENTS.md`, add an untested auto-run hook, or make every task perform a context audit. Existing `AGENTS.override.md` and more local instructions may supersede the bridge.

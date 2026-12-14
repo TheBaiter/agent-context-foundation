@@ -59,11 +59,15 @@ class HookTests(unittest.TestCase):
         (memory / 'PENDING.md').write_text('# Legacy pointer\n', encoding='utf-8')
         legacy = self.invoke('SessionStart')['hookSpecificOutput']['additionalContext']
         self.assertIn('Legacy pending ledger/pointer exists', legacy)
+        self.assertTrue(legacy.endswith('guidance.'))
+        self.assertLessEqual(len(legacy), acf.MAX_CONTEXT_CHARS)
         self.assertNotIn('append', legacy)
         (memory / 'pending').mkdir()
         (memory / 'pending' / 'INDEX.md').write_text('# Pending\n', encoding='utf-8')
         current = self.invoke('SessionStart')['hookSpecificOutput']['additionalContext']
         self.assertIn('Agent/error-memory/pending/INDEX.md', current)
+        self.assertTrue(current.endswith('INDEX.md.'))
+        self.assertLessEqual(len(current), acf.MAX_CONTEXT_CHARS)
         self.assertIn('issue optional', current)
         self.assertIn('issue creation gate', current)
         self.assertIn('no new issue by default', current)
@@ -173,11 +177,14 @@ class HookTests(unittest.TestCase):
         context = self.invoke('SessionStart')['hookSpecificOutput']['additionalContext']
         self.assertIn('only when authorized', context)
         self.assertIn('Never read or write excluded shared memory', context)
+        self.assertIn('operational domains', context)
+        self.assertIn('never the installed skill or unrelated upstream', context)
         self.invoke('UserPromptSubmit')
         (self.root / 'AGENTS.md').write_text('change', encoding='utf-8')
         reason = self.invoke('Stop')['reason']
         self.assertIn('applicable authorized memory lifecycle, if any', reason)
         self.assertIn('Never read or write excluded shared memory', reason)
+        self.assertIn('not the installed skill', reason)
 
     def test_malformed_markers_are_consumed(self):
         for value in ('[]', 'null', '{"git_state": []}', 'not json', 'x' * 300):

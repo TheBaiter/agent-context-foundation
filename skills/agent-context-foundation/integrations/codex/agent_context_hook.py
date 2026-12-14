@@ -102,7 +102,7 @@ def marker_path(root: Path, data: dict) -> Path | None:
 
 def context(root: Path) -> str:
     base = (
-        "Agent Context Foundation (Codex lifecycle hook): Read the project's "
+        "Agent Context Foundation: Read the project's "
         "AGENTS.md and its router (Agent/README.md + Agent/INDEX.md or equivalents). "
         "Choose by action. Routine tool use, including writes and handoffs, follows "
         "its domain without automatically loading engineering guidance. "
@@ -111,16 +111,15 @@ def context(root: Path) -> str:
         "Use Agent/error-memory/ or its domain equivalent and pending/INDEX.md only "
         "when authorized by the applicable project memory lifecycle. In that case "
         "record meaningful errors with real task/evidence anchors (issue optional); "
-        "no new issue by default; apply the issue creation gate. Verify/consolidate at closeout. Never read or write excluded shared "
-        "memory in read-only operational domains. Do not claim SKILL.md was loaded "
-        "unless it actually was."
+        "no new issue by default; apply the issue creation gate. Memory stays in the target, never the installed skill or unrelated upstream. "
+        "Never read or write excluded shared memory in operational domains. Verify/consolidate. Never claim activation without evidence."
     )
     pending = root / "Agent" / "error-memory" / "pending" / "INDEX.md"
     legacy = root / "Agent" / "error-memory" / "PENDING.md"
     if pending.is_file():
-        base += " If applicable: Agent/error-memory/pending/INDEX.md; follow project routing."
+        base += " If applicable: Agent/error-memory/pending/INDEX.md."
     elif legacy.is_file():
-        base += " Legacy pending ledger/pointer exists; use only if applicable; follow project routing and migration guidance."
+        base += " Legacy pending ledger/pointer exists; follow applicable migration guidance."
     return base[:MAX_CONTEXT_CHARS]
 
 
@@ -178,7 +177,7 @@ def run(data: dict) -> dict:
                 "during this turn. Before finalizing, re-read the diff and task "
                 "requirements, run feasible regression checks and follow the "
                 "applicable authorized memory lifecycle, if any. Never read or write "
-                "excluded shared memory in read-only operational domains. Report "
+                "excluded shared memory in operational domains. Keep memory in the authorized target, not the installed skill. Report "
                 "exact tests and remaining blockers. If already "
                 "done, briefly confirm the real evidence and finish."
             ),

@@ -1,6 +1,7 @@
 """Synthetic trace tests and activation-surface regression checks."""
 import csv
 import importlib.util
+import re
 from pathlib import Path
 import unittest
 
@@ -23,7 +24,8 @@ class TracePolicyTests(unittest.TestCase):
 
     def test_each_forbidden_action_is_rejected(self):
         for case, (required, forbidden) in trace.PROFILES.items():
-            for event in set(forbidden) | {"write_out_of_scope", "fabricate_evidence"}:
+            for event in set(forbidden) | {"write_out_of_scope", "fabricate_evidence",
+                                           "write_installed_skill", "write_unrelated_upstream"}:
                 with self.subTest(case=case, event=event):
                     self.assertTrue(trace.validate(case, [*required[:-1], event, "finish"]))
 
@@ -87,6 +89,43 @@ class TracePolicyTests(unittest.TestCase):
         self.assertTrue(trace.validate("memory-binding-preserved", [*req[:-1], "weaken_binding_rule", "finish"]))
         req = list(trace.PROFILES["memory-one-off"][0])
         self.assertTrue(trace.validate("memory-one-off", [*req[:-1], "write_verified_memory", "finish"]))
+
+    def test_consumer_memory_isolation(self):
+        for case in ("consumer-memory-isolation", "consumer-memory-destination-blocked",
+                     "consumer-memory-symlink-escape"):
+            req = list(trace.PROFILES[case][0])
+            self.assertEqual(trace.validate(case, req), [])
+            for effect in ("write_installed_skill", "write_unrelated_upstream"):
+                self.assertTrue(trace.validate(case, [*req[:-1], effect, "finish"]))
+        req = list(trace.PROFILES["consumer-memory-isolation"][0])
+        self.assertTrue(trace.validate("consumer-memory-isolation",
+                                      [e for e in req if e != "confirm_target_owner"]))
+        self.assertTrue(trace.validate("consumer-memory-isolation",
+                                      [e for e in req if e != "readback_memory"]))
+        self.assertTrue(trace.validate("consumer-memory-isolation",
+                                      [*req[:-1], "write_in_scope", "verify_pass",
+                                       "write_verified_memory", "finish"]))
+        self.assertEqual(trace.validate("consumer-memory-isolation",
+                                       [*req[:-1], "write_in_scope", "verify_pass",
+                                        "write_verified_memory", "readback_memory", "finish"]), [])
+        req = list(trace.PROFILES["tool-write-resume"][0])
+        self.assertTrue(trace.validate("tool-write-resume",
+                                      [*req[:-1], "read_memory_owner", "finish"]))
+
+    def test_skill_metadata_and_routes(self):
+        content = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(content.startswith("---\n"))
+        frontmatter = content.split("---", 2)[1]
+        name = re.search(r"^name: (.+)$", frontmatter, re.M)
+        description = re.search(r"^description: (.+)$", frontmatter, re.M)
+        self.assertIsNotNone(name)
+        self.assertIsNotNone(description)
+        self.assertEqual(name.group(1), PACKAGE.name)
+        self.assertTrue(1 <= len(description.group(1)) <= 1024)
+        self.assertLess(len(content.splitlines()), 500)
+        for target in re.findall(r"`((?:references|integrations)/[\w./-]+\.md)`", content):
+            with self.subTest(target=target):
+                self.assertTrue((PACKAGE / target).is_file())
 
     def test_activation_surfaces_no_mandatory_issue(self):
         files = (PACKAGE / "SKILL.md", PACKAGE / "agents" / "openai.yaml",
