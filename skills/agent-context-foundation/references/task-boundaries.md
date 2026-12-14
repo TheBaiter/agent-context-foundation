@@ -50,7 +50,7 @@ When there is an option between quick workaround and coherent repair, compare: r
 - **Premature:** treats planned integration as shipped, test authored as passed, or deploy blocked as a ban on implementing an authorized change.
 - **Unsafe:** interprets public UX as permission to bypass server authorization, expose secrets or run arbitrary remote queries.
 
-For material tracked changes, keep the decisive trade-off in the existing authoritative task. Create an error issue only when a concrete agent mistake or defect needs correction, not for every alternative considered.
+For material tracked changes, keep the decisive trade-off in the existing authoritative task. Follow the issue creation gate in `task-traceability.md`; fix in scope first, never create an issue merely to record an error.
 
 ## 5. Prove both permission and prohibition
 
@@ -61,9 +61,9 @@ At least four kinds of checks belong in non-trivial acceptance criteria:
 3. **Regression:** flag OFF / signed-in / legacy / adjacent workflows retain their prior behavior. Test server enforcement as well as UI affordances when relevant.
 4. **State/lifecycle:** restart, reload, stale cookies, switching origin, loading saved files, failed query, missing dependency and feature status do not accidentally persist sensitive data or turn a planned integration into a false success.
 
-Tests must distinguish **written**, **executed**, **passed**, and **not executed**. A locally unavailable test should be authored where possible, anchored in the issue with exact command and expected result, and marked for manual execution if required by the project. Do not use GitHub Actions when project policy prohibits them. Never claim production readiness based on source review alone.
+Tests must distinguish **written**, **executed**, **passed**, and **not executed**. A locally unavailable test should be authored where possible, anchored in task/pending evidence with exact command and expected result, and marked for manual execution if required by the project. Do not use GitHub Actions when project policy prohibits them. Never claim production readiness based on source review alone.
 
-Recheck the requested boundary and inspect the final diff; challenge over-restrictions and missing adjacent surfaces. For a confirmed agent-caused regression, create/reuse its issue, record root cause and fix/verification, close only after validation, and leave a one-line `Agent/error-memory/INDEX.md` reference. A detailed memory case is optional and must be verified, not copied from issue history.
+Recheck the requested boundary and inspect the final diff; challenge over-restrictions and missing adjacent surfaces. For a meaningful agent-caused regression, record cause and repair evidence in the task; retain a verified `Agent/error-memory/INDEX.md` pointer. Reuse and close any existing issue only on validation; apply the issue gate before any new issue. A detailed memory case is optional and must be verified, not copied from issue history.
 
 ## 6. Example: guest editor with temporary data
 

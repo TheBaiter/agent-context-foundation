@@ -5,67 +5,64 @@ description: Use for repository engineering, debugging, code review, tests, refa
 
 # Agent Context Foundation
 
-**Read the right context, make the smallest complete change, verify it, and learn from meaningful mistakes.** Memory belongs to the project, not the model's chat. Classify the requested action before loading engineering context. For an operation assigned to another skill, keep standing safeguards and follow that domain alone, including its verification and memory. Writing data, retrying or handing off does not authorize code changes. Checkpoint and switch for an authorized engineering action, then return to the original route.
+Read relevant context, make the smallest complete change, verify it and learn from meaningful mistakes. Project memory is not model chat.
 
-## 1. Read and establish scope (mandatory startup)
+## 1. Scope and startup (mandatory)
 
-- Confirm the intended repository, requested outcome and current authorized project objective before changing anything. Read effective root/scoped `AGENTS.md`, then the project's `Agent/README.md`, `Agent/INDEX.md` or existing equivalents. Follow the selected domain's actual routes, including applicable error and pending indexes; open only matching cases. Compatibility pointers are not write targets. If an authorized domain excludes shared error memory, do not read or write that memory for its operations.
-- For the first writable engineering task, establish a missing root `AGENTS.md` bridge using `references/templates/codex-customization.md`. Merge only missing rules, preserve scoped/generated instructions, and create only minimal `Agent/README.md` and `Agent/INDEX.md` if no equivalent exists. This skill repository's own AGENTS.md does not apply to consumers.
-- **Standing vs stage-required rules:** keep task-independent safety, scope, project policy, skill routing, error capture and verification obligations in the effective `AGENTS.md` baseline. Use `Agent/INDEX.md` to resolve required instructions by task and stage before acting. Read each matching owner before its stage or side effect; re-evaluate routes on scope changes, handoffs and closeout; re-read governing instructions that changed before affected actions. Applicable rules are mandatory, not optional; unrelated routes stay unloaded. Classify each route as standing, required before a matching task/stage, or not applicable. A required route must be read and understood before the affected action; merely listing it or reading its heading is not compliance. Never skip it to save time or context. Use precise paths or project-authorized self-contained sections, not recursive reads; honor full-file requirements. The public README and historical references are not default reads unless an effective project rule or matching route requires them. Missing required guidance blocks the affected action, not independent safe work. See `references/modules/foundation.md` for the layout.
-- Resolve contradictions against current authorized requirements, not historical issues. If the objective changed, reconcile affected pending work: retain necessary checks, retire superseded work with its decision/evidence anchor, and do not call retirement a verified fix.
-- Read an issue only if named, needed for a real dependency/contradiction, or relevant to a confirmed error. Never preload entire issue lists, histories or unrelated modules. Use `references/task-boundaries.md` for material cross-mode risks; distinguish app login, external authorization, permitted operations and persistence.
-- Respect the repository's language, encoding, privacy, Git, test and deployment policies. Do not change other repositories, global instructions, ignore rules or hook trust without authority. If writing, access or a required skill is unavailable, report the blocker; continue permitted independent work.
+- Confirm repository, authorized outcome and objective. Respect language, encoding, privacy, permissions, Git, tests and deployment policy; preserve scoped/generated instructions. No unrelated repository, global settings, ignore-rule or hook-trust changes without authority.
+- Read effective root/scoped `AGENTS.md` and project `Agent/README.md`, `Agent/INDEX.md` or equivalents. Choose domain by action, including writes, retries, delegation, resume and handoff. Existing tool use follows its own domain, verification and memory; do not load excluded engineering memory. Checkpoint before an authorized engineering switch and return to the original domain afterward.
+- First writable engineering task: repair/bootstrap a missing root bridge using `references/templates/codex-customization.md`; merge only missing rules, preserve existing/override rules, create minimal entry/router only if no equivalent exists. The skill repo's AGENTS does not apply to consumers.
+- Keep scope, safety, project policy, routing, meaningful error capture and verification in standing instructions. Follow matching required owners before their action/stage; read complete required files or authorized self-contained sections, not just headings. Re-route on scope changes/handoff/closeout and re-read changed governing instructions. Unrelated routes, historical files and public README stay unloaded unless required. Skim applicable compact error/pending indexes; open matching cases only.
+- Missing binding instructions (security, permissions, contract, project policy or required checks) block only the affected action; report the gap and continue independent safe work. Recover missing optional explanatory context from source without inventing policy. If a required skill is unavailable, follow standing rules, load required guidance manually where available, disclose the activation gap and block affected actions whose binding guidance remains unavailable.
+- Current authorized requirements supersede stale history. Reconcile affected pending on scope change; retire obsolete work with decision/evidence, never as a verified fix. Read a specific issue only when named, needed for a real dependency/contradiction, or relevant to a confirmed error; no routine issue/history search.
 
-## 2. Execute the smallest complete change
+## 2. Scale execution to risk
 
-Reuse existing owners/contracts, inspect affected callers/tests and avoid speculative abstractions, dependencies, migrations and documentation. No new code if existing behavior suffices. Apply authorized rules directly; ask only at a real authority, security or scope boundary.
+Choose the lightest level consistent with actual risk and project policy; escalate on new scope or uncertainty. No level waives safety, matching mandatory routes, verification or honest blockers.
 
-Before any instruction edit, read `references/modules/foundation.md` for the mandatory growth review: replace duplicates, require evidence for new rules/files, compare affected default-read bytes/file count, justify growth and review the effective host budget. For compaction, relocation or a budget at risk, also read `references/modules/migration.md` before restructuring: map every obligation to its owner and required trigger or authorized retirement; preserve unresolved rules, check semantic coverage and host limits before publishing. Do not audit the whole tree on routine tasks or simplify for size alone. Correct the actual conflicting/stale owner, not a copy.
+| Level | Trigger | Required work |
+| --- | --- | --- |
+| Lightweight | Narrow low-risk edit/review, known owner, no material behavior/contract impact | Inspect owner and change, targeted check, concise result; no formal plan, new issue or unrelated inherited-memory review. |
+| Development | Behavior change, feature, refactor, nontrivial defect or multi-owner work | Define scope/acceptance, diagnose and plan smallest complete repair, implement and freshly revalidate with targeted regression tests; record material decisions. |
+| Critical | Material security/privacy, authorization, persistence, migration, API/contract, architecture or irreversible risk | Development plus explicit boundaries, positive/negative and adjacent regressions, staged risk/scope review and independent revalidation if available; otherwise fresh self-review. Block unsafe actions/claims on missing required evidence. |
 
-## 3. Learn during work
+Reuse canonical owners/contracts and affected callers/tests; avoid speculative abstractions, dependencies, migrations, duplication and docs. Ask only at real authority, security or scope boundaries. For nontrivial errors/handoff and issue decisions, use `references/task-traceability.md`; for cross-mode risks use `references/task-boundaries.md` (separate login, external authorization, allowed operations and persistence).
 
-When the project's engineering memory lifecycle applies, read `references/modules/error-memory.md` before recording a meaningful mistake, user correction or missing required verification. Resolve confirmed in-scope problems completely when feasible. Read `references/task-traceability.md` before deciding whether to create an issue; no new issue by default, including for resolved errors. Planned work stays in its existing task record, not pending memory. Immediately capture meaningful errors in a concise existing/new pending file and index row with a real task/evidence anchor (issue optional); group related checks. Use authorized private evidence when publication is unsafe. No private details or harmless retries in shared memory.
+Before editing instructions, read the foundation growth module. For restructuring/compaction or budget risk, also read migration: map obligations/triggers, preserve unresolved rules, compare UTF-8 default-route bytes/file count and host budget; justify growth and correct canonical owners. No routine full audit.
 
-For a recurring mistake, check why the previous prevention was not loaded, correct or applied. Improve the existing rule/test instead of duplicating it. Escalate a repeated mechanical failure to a tool only with evidence.
+## 3. Learn without manufacturing work
 
-## 4. Verify before claiming completion
+When authorized engineering memory applies, read `references/modules/error-memory.md` for meaningful mistakes, user corrections, required verification gaps and memory closeout. Capture meaningful errors promptly in the current task trace; solve in scope and promote verified reusable prevention directly into the existing memory index. Persist pending only for unresolved errors/checks needing continuity; real evidence anchor, issue optional, group related checks. No private details, harmless retries or duplicate backlog. If a cause recurs, check why prevention failed; improve its existing rule/test, automate mechanical failures only with evidence.
 
-**No success claim without current evidence.**
+**No new issue by default**, including for resolved work. Read the issue creation gate in `references/task-traceability.md` before any new issue: reuse existing ownership; assess material actionable remaining work, authority and duplicates; ask when tracking is worthwhile but authorization/value is uncertain. Continue safe independent work. Use authorized private evidence if publication is unsafe.
 
-- Re-read affected instructions and acceptance criteria, load required verification/closeout routes, and inspect the actual diff for scope drift, regressions, security risks and duplicated behavior.
-- Run relevant available checks on the final change and read their real output/exit status. Check desired behavior, prohibited effects and adjacent regressions in proportion to risk. Use exact commands and test anchors. Distinguish written, executed, passed and unrun tests.
-- For a visual demo or UI change, inspect the actual running result and capture genuine screenshots of the tested state where supported. Never substitute mockups, source or generated images for runtime evidence. Share real evidence when possible.
-- If a required check is blocked, report the reason, remaining risk and next action. Do not claim PASS or close an issue whose required verification is outstanding. Do not substitute GitHub Actions for local/manual checks where project policy forbids it.
+## 4. Verify and close
 
-## 5. Close error memory before delivery (when the engineering memory lifecycle applies)
+Re-read affected instructions and acceptance criteria; review actual diff for scope, regressions, security and duplication. Run feasible relevant checks on final change, inspect output/exit status and distinguish written/executed/passed/unrun. For visual demos/UI changes inspect real runtime and capture genuine screenshots when supported; never substitute mockups or source for evidence. Share real evidence when possible. Report exact tests, limitations, next actions and risks; no false PASS or closing an existing issue with required checks outstanding. Follow project test policy (no prohibited GitHub Actions).
 
-Re-read the applicable pending index; open only selected cases. Review all current-task entries plus up to five relevant or oldest actionable inherited entries; explicit audits reconcile the entire applicable queue in batches. If entries need review, read `references/modules/error-memory.md` before disposition. Follow its verified, duplicate, backlog-only, superseded and blocked handling; preserve evidence, retire only eligible entries and never discard unresolved work for size.
+When engineering memory applies, reconcile current/affected pending entries; inherited batches only for relevant risk, ledger growth or explicit maintenance (all for audits). Follow memory module dispositions, retain verified prevention/evidence and genuine blockers, remove eligible resolved/duplicate entries only after evidence survives; never discard unresolved work for size. Read back affected files/anchors/index parity. Report actual changes and blockers; no verbal-only memory.
 
-Read back affected files/index rows and verify task/evidence anchors, parity and persisted prevention. Do not close a shared issue with required checks outstanding. Report actual changes, tests, consolidated entries and blockers. A chat promise is not persisted memory.
-
-## References required when applicable
-
-Use this trigger table before the relevant stage. A matching route is mandatory; a nonmatching route is not read. Templates are loaded only when an output is needed.
+## Required routes (when matching)
 
 | Need | Reference |
 | --- | --- |
-| Missing foundation route or instruction growth review | `references/modules/foundation.md` |
+| Foundation/bootstrap or instruction growth | `references/modules/foundation.md` |
+| Context migration/compaction | `references/modules/migration.md` |
+| Context architecture design/audit | `references/foundation-principles.md` |
+| Issue decision, nontrivial error, tracking or handoff | `references/task-traceability.md` |
+| Cross-mode permissions/integrations/data | `references/task-boundaries.md` |
+| Error, correction, verification gap or applicable memory closeout | `references/modules/error-memory.md` |
 | Expensive owner discovery | `references/modules/project-map.md` |
-| Issue creation decision or meaningful task tracking/handoff | `references/task-traceability.md` |
-| Meaningful errors, corrections, pending verification or closeout in an authorized memory lifecycle | `references/modules/error-memory.md` |
 | Repeated fragile procedure | `references/modules/tools.md` |
 | Repeated cross-cutting rediscovery | `references/modules/summaries.md` |
 | Durable planning conventions | `references/modules/planning.md` |
-| Non-obvious project operating rules | `references/modules/project-rules.md` |
-| Specialized recurring verification | `references/modules/checklists.md` |
-| Context migration/compaction | `references/modules/migration.md` |
+| Non-obvious project rules | `references/modules/project-rules.md` |
+| Specialized recurring checks | `references/modules/checklists.md` |
 | Codex customization | `references/modules/codex-customization.md` |
 | Disposable QA/debug artifacts | `references/modules/temporary-workspace.md` |
 
-Use `references/foundation-principles.md` for context architecture, and only the specific `references/templates/` skeleton needed after deciding to create a document. Keep disposable artifacts in the project's existing temporary workspace or `.agent-temp/`; retain only useful evidence. Project memory may be Git-tracked or local-only by project choice.
+Read matching owners before action; templates only for needed output. Reuse project temporary workspace or `.agent-temp/`; preserve only useful evidence. Memory sharing follows project policy.
 
-## Activation and limits
+## Activation limits
 
-The host decides whether a skill loads. Keep a short standing AGENTS.md bridge as the baseline. Never claim the skill ran if it was not loaded. Updating the source on GitHub does not update installed copies; verify implicit activation and actual behavior in a fresh target-agent session.
-
-The existing optional Codex lifecycle adapter (`integrations/codex/README.md`) is host-specific and requires explicit trust. It is an advisory reminder, not proof of correct reasoning or completed tests. Do not auto-install or overwrite hooks. No new service or mandatory script is needed for this workflow.
+The host selects skills. Keep a standing AGENTS bridge, never claim an unloaded skill ran, and refresh installed copies after source changes; verify behavior in a fresh host. Optional Codex adapter (`integrations/codex/README.md`) requires explicit trust, is advisory, and must not be installed/overwritten automatically. No new service or mandatory script.

@@ -3,11 +3,9 @@
 ```md
 # Error Memory Index
 
-Read only the category or case that matches the current task.
+Skim compact verified pointers; open matching evidence only. Merge repeated causes.
 
-| Category | Read when | Route |
-| --- | --- | --- |
-| <create only after a real verified case exists> | ... | `<category>/...` |
+- <real task/commit/test anchor> — <verified cause>; prevent by <action>.
 
-Do not create empty categories.
+Create entries only for useful verified lessons. Keep unresolved checks in pending/INDEX.md when needed.
 ```

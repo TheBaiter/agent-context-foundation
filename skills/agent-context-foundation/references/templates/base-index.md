@@ -16,5 +16,5 @@ Read matching required routes before their stage or action. Nonmatching routes a
 | Matching failures / checks in an authorized memory lifecycle | Start and closeout | actual error and pending indexes |
 | Specialized verification or closeout | Verify / close | checklists/INDEX.md if present |
 
-Replace examples with existing canonical paths and precise triggers. Missing required guidance blocks the affected action; report it. Do not create or read unrelated routes merely because they appear in this template.
+Replace examples with existing canonical paths and precise triggers. Missing binding guidance blocks the affected action; report it. Recover optional context from source. Do not create or read unrelated routes merely because they appear in this template.
 ```

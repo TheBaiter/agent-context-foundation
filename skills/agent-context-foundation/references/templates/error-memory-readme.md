@@ -3,9 +3,9 @@
 ```md
 # Error Memory
 
-Use this memory only for verified reusable failure patterns.
+Use this memory for verified reusable prevention and separately routed unresolved errors/checks.
 
-Start with `errors/INDEX.md`. Do not load all cases.
+Start with `INDEX.md` in this directory; if present, skim `pending/INDEX.md`. Open matching cases only. Verified same-task repairs need no temporary pending file.
 
 Task attempts, hypotheses, and chronology belong in the task record, not here.
 ```

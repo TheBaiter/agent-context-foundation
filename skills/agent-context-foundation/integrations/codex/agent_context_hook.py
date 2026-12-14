@@ -41,7 +41,7 @@ def repo_state(root: Path) -> str | None:
     try:
         def git(*args: str) -> bytes:
             return subprocess.run(
-                ["git", *args], cwd=root, capture_output=True, timeout=2, check=True,
+                ["git", "--no-optional-locks", *args], cwd=root, capture_output=True, timeout=2, check=True,
             ).stdout
 
         if git("rev-parse", "--show-prefix").rstrip(b"\r\n"):
@@ -111,7 +111,7 @@ def context(root: Path) -> str:
         "Use Agent/error-memory/ or its domain equivalent and pending/INDEX.md only "
         "when authorized by the applicable project memory lifecycle. In that case "
         "record meaningful errors with real task/evidence anchors (issue optional); "
-        "apply the issue creation gate and verify/consolidate at closeout. Never read or write excluded shared "
+        "no new issue by default; apply the issue creation gate. Verify/consolidate at closeout. Never read or write excluded shared "
         "memory in read-only operational domains. Do not claim SKILL.md was loaded "
         "unless it actually was."
     )
@@ -145,10 +145,14 @@ def run(data: dict) -> dict:
                 except OSError:
                     pass  # Never block the user's prompt due to optional bookkeeping.
         return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": context(root)}}
-    if data.get("permission_mode") == "plan" or data.get("stop_hook_active") is True:
-        return {}
     marker = marker_path(root, data)
     if marker is None or not marker.is_file():
+        return {}
+    if data.get("permission_mode") == "plan" or data.get("stop_hook_active") is True:
+        try:
+            marker.unlink()  # Retire matching baseline even when review is bypassed.
+        except OSError:
+            pass
         return {}
     try:
         with marker.open("rb") as source:

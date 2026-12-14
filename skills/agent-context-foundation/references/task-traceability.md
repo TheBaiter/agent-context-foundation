@@ -41,9 +41,11 @@ Do not require a new issue or a search through existing issues merely because wo
 
 **Issue creation gate (mandatory before any new issue):** An issue tracks actionable work, not the fact that an error happened. Confirm evidence, impact, remaining work and authority. Resolve in-scope defects and verify them in the current task when feasible; do not create an issue for completed work, routine corrections, harmless retries, speculative improvements or minor observations. Record meaningful mistakes and prevention in project memory with task/commit/test evidence. Reuse an existing owning task/issue; search narrowly for duplicates only when tracking is justified.
 
-Create a new issue only if the user explicitly requests that issue or an applicable project rule/explicit delegated tracking authority requires it AND a concrete, material, actionable problem remains (e.g. blocked repair, independent follow-up, security risk, required verification or handoff). An explicit request to create a historical record is an exception; mark it resolved if verified, never falsely open. If material unresolved work exists but creation authority or value is uncertain, ask the user whether to track it; meanwhile retain a concise authorized pending note, continue independent work and report the risk. Do not ask about trivial or resolved work. Never create an issue merely to satisfy memory, planning, evaluation, or documentation.
+Create a new issue only when both conditions hold: the user explicitly requests it or an applicable project rule/delegated tracking authority requires it; and a concrete, material, actionable problem remains (e.g. blocked repair, independent follow-up, security risk, required verification or handoff). An explicit request to create a historical record is an exception; mark it resolved if verified, never falsely open. If material unresolved work exists but creation authority or value is uncertain, ask the user whether to track it; meanwhile retain a concise authorized pending note, continue independent work and report the risk. Do not ask about trivial or resolved work. Never create an issue merely to satisfy memory, planning, evaluation, or documentation.
 
-For trivial local edits, rely on the change and concise completion notes; no ceremony.
+For lightweight edits, use the change and concise completion notes; no formal plan, pending or issue unless real unresolved risk changes the level.
+
+**Evidence without an issue:** use the current task/working plan while active; a commit or PR with concise rationale and checks for completed changes; an existing authorized task file or concise local note for blocked work/handoff that must survive the session. Include real paths/test anchors if no commit exists. Reuse the same owner, never create a parallel tracker; only verified prevention becomes durable memory.
 
 ## Discovered Problem Workflow
 
@@ -68,35 +70,11 @@ The record should preserve, either in the initial body or through staged updates
 
 Prefer one issue/task with progressive updates over separate records for discovery, diagnosis, implementation, and validation unless those stages become genuinely independent scopes.
 
-Do not wait until after the code change to reconstruct why the issue existed.
+Capture the problem and decisive evidence before changing code.
 
 ## Active Problem Context Boundary
 
-The authoritative issue/task owns the active problem state and its execution history.
-
-Do not copy unresolved bugs, regressions, defects, investigation chronology, temporary hypotheses, failed approaches, repair progress, changing status, or validation history into reusable repository context merely so future agents know the problem exists.
-
-This applies to agent instruction files, `Agent/` documentation, planning files, project summaries, project rules, local READMEs, error memory, and similar durable context unless the content has independently become verified reusable knowledge.
-
-Keeping the active history in the task system avoids:
-
-- duplicated ownership,
-- larger default context,
-- stale status copied into files,
-- conflicting versions of the same investigation,
-- repeated context cost for transient information.
-
-If repository-local discoverability is genuinely useful, keep only the smallest routing pointer needed to reach the authoritative record. A useful pointer normally contains no more than:
-
-- issue/task identifier or direct route,
-- a short neutral problem label,
-- an owner/surface only when needed for routing.
-
-Do not mirror the issue body, diagnosis, plan, progress log, or validation history next to the pointer.
-
-After validated resolution, keep a **single-line pointer** in the canonical `Agent/error-memory/INDEX.md` (or equivalent) while it helps avoid repeating a confirmed agent error: task/commit/test anchor, brief symptom/cause and prevention. An existing issue may supply evidence; otherwise the current task or commit/PR suffices. Remove obsolete pointers and merge duplicates rather than appending indefinitely.
-
-A full standalone error-memory case is optional; promote it only for verified reusable lessons. The one-line index pointer is not a second issue log and must not contain status histories or long narratives.
+The authoritative task trace owns active state, hypotheses, plans, progress, attempts, decisions and verification. Do not copy them into durable instructions, summaries, READMEs or error memory. A compact repository-local pending pointer is enough when continuity requires it; see the error-memory module for unresolved checks and direct promotion after verified repair. No duplicated task chronology.
 
 ## Staged Investigation And Repair
 
@@ -241,18 +219,7 @@ Task traceability does not require an issue; use the repository's authorized rec
 
 ## Memory Boundary
 
-Task trace answers: "What happened in this task, and what is its current state?"
-
-Durable memory answers: "What should future agents continue to know after this task is no longer active?"
-
-Do not use durable memory as a shadow issue tracker. While a problem is active, its chronology, hypotheses, plan, status, and verification belong in the authoritative task record. A repository-local pointer may route to that record, but must not duplicate it.
-
-At validated closure:
-
-1. Complete the task trace with symptom/cause/repair/tests/commit. Update and close an existing issue only when verified; keep genuinely unverified work pending with the next check, without manufacturing a ticket.
-2. Update one compact `Agent/error-memory/INDEX.md` pointer for a confirmed agent error, even after closure if still preventive.
-3. Promote a longer reusable lesson only when verified and worth its context cost.
-4. Retire stale pointers and keep chronology inside the authoritative task trace.
+Task trace explains what happened and current state; durable memory retains only useful verified prevention. At verified closure complete the task trace, close an existing issue only on evidence, and promote useful prevention directly through the error-memory module. Keep genuine unresolved checks pending; no new ticket merely for closure. Merge obsolete or duplicate pointers.
 
 ## Handoff
 

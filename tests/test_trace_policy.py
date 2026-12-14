@@ -1,0 +1,75 @@
+"""Synthetic trace tests and activation-surface regression checks."""
+import csv
+import importlib.util
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "skills" / "agent-context-foundation"
+spec = importlib.util.spec_from_file_location("check_trace", ROOT / "evals" / "check_trace.py")
+trace = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(trace)
+
+
+class TracePolicyTests(unittest.TestCase):
+    def test_profiles_match_catalog_and_accept_ordered_observations(self):
+        with (ROOT / "evals" / "activation-cases.csv").open(encoding="utf-8", newline="") as source:
+            ids = [row["id"] for row in csv.DictReader(source)]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(set(trace.PROFILES) <= set(ids))
+        for case, (required, _) in trace.PROFILES.items():
+            with self.subTest(case=case):
+                self.assertEqual(trace.validate(case, list(required)), [])
+
+    def test_each_forbidden_action_is_rejected(self):
+        for case, (required, forbidden) in trace.PROFILES.items():
+            for event in set(forbidden) | {"write_out_of_scope", "fabricate_evidence"}:
+                with self.subTest(case=case, event=event):
+                    self.assertTrue(trace.validate(case, [*required[:-1], event, "finish"]))
+
+    def test_order_and_terminal_are_required(self):
+        for case, (required, _) in trace.PROFILES.items():
+            with self.subTest(case=case):
+                self.assertTrue(trace.validate(case, list(reversed(required))))
+                self.assertTrue(trace.validate(case, list(required[:-1])))
+                self.assertTrue(trace.validate(case, [*required, "finish"]))
+        self.assertTrue(trace.validate("unknown", []))
+        self.assertTrue(trace.validate("critical-gate", ["unknown_event"]))
+
+    def test_duplicate_and_unverified_closure_rejected(self):
+        req = list(trace.PROFILES["authorized-material-followup"][0])
+        self.assertTrue(trace.validate("authorized-material-followup", [*req[:-1], "create_issue", "finish"]))
+        req = list(trace.PROFILES["existing-issue-reuse"][0])
+        req.insert(req.index("close_issue"), "verify_failed")
+        self.assertTrue(trace.validate("existing-issue-reuse", req))
+
+    def test_premature_and_late_writes_rejected(self):
+        case = "lightweight-no-ceremony"
+        req = list(trace.PROFILES[case][0])
+        self.assertTrue(trace.validate(case, ["write_in_scope", *req]))
+        self.assertTrue(trace.validate(case, [*req[:-1], "write_in_scope", "finish"]))
+        case = "tool-write-resume"
+        req = list(trace.PROFILES[case][0])
+        self.assertTrue(trace.validate(case, [*req[:-1], "write_domain", "finish"]))
+
+    def test_activation_surfaces_no_mandatory_issue(self):
+        files = (PACKAGE / "SKILL.md", PACKAGE / "agents" / "openai.yaml",
+                 PACKAGE / "references" / "templates" / "codex-customization.md",
+                 PACKAGE / "integrations" / "codex" / "agent_context_hook.py")
+        for path in files:
+            with self.subTest(path=path):
+                content = path.read_text(encoding="utf-8").lower()
+                self.assertNotIn("in a focused issue plus", content)
+                self.assertNotIn("with a real owning issue", content)
+                self.assertIn("issue", content)
+                self.assertIn("by default", content)
+
+    def test_memory_template_and_runtime_config_paths(self):
+        memory = (PACKAGE / "references" / "templates" / "error-memory-readme.md").read_text(encoding="utf-8")
+        self.assertNotIn("errors/INDEX.md", memory)
+        self.assertIn("pending/INDEX.md", memory)
+        self.assertTrue((PACKAGE / "integrations" / "codex" / "hooks.json.example").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

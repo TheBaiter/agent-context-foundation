@@ -66,6 +66,7 @@ class HookTests(unittest.TestCase):
         self.assertIn('Agent/error-memory/pending/INDEX.md', current)
         self.assertIn('issue optional', current)
         self.assertIn('issue creation gate', current)
+        self.assertIn('no new issue by default', current)
         self.assertNotIn('real owning issue', current)
         self.assertNotIn('Legacy pending ledger', current)
         self.assertFalse((self.root / '.agent-temp').exists())
@@ -97,6 +98,8 @@ class HookTests(unittest.TestCase):
         self.invoke('UserPromptSubmit')
         (self.root / 'AGENTS.md').write_text('change\n', encoding='utf-8')
         self.assertEqual(self.invoke('Stop', stop_hook_active=True), {})
+        self.assertFalse(acf.marker_path(self.root, self.event).exists())
+        self.assertEqual(self.invoke('Stop'), {})
 
     def test_no_change_does_not_block(self):
         self.invoke('UserPromptSubmit')
@@ -106,6 +109,21 @@ class HookTests(unittest.TestCase):
         self.invoke('UserPromptSubmit', permission_mode='plan')
         self.assertFalse((self.root / '.agent-temp').exists())
         self.assertEqual(self.invoke('Stop', permission_mode='plan'), {})
+
+    def test_plan_transition_cleans_only_matching_marker(self):
+        self.invoke('UserPromptSubmit')
+        other = {**self.event, 'turn_id': 'other'}
+        self.invoke('UserPromptSubmit', turn_id='other')
+        self.assertEqual(self.invoke('Stop', permission_mode='plan'), {})
+        self.assertFalse(acf.marker_path(self.root, self.event).exists())
+        self.assertTrue(acf.marker_path(self.root, other).exists())
+
+    def test_git_snapshot_uses_no_optional_locks(self):
+        with patch.object(acf.subprocess, 'run', wraps=subprocess.run) as run:
+            self.assertIsNotNone(acf.repo_state(self.root))
+        self.assertTrue(run.call_args_list)
+        for call in run.call_args_list:
+            self.assertEqual(call.args[0][:2], ['git', '--no-optional-locks'])
 
     def test_not_a_project_is_ignored(self):
         shutil.rmtree(self.root / 'Agent')
@@ -244,7 +262,7 @@ class HookTests(unittest.TestCase):
         self.assertEqual(self.invoke([]), {})
 
     def test_config_is_valid_and_contains_supported_events(self):
-        config = json.loads((PROJECT / 'integrations' / 'codex' / 'hooks.json.example').read_text(encoding='utf-8'))
+        config = json.loads((SCRIPT.parent / 'hooks.json.example').read_text(encoding='utf-8'))
         self.assertEqual(set(config['hooks']), {'SessionStart', 'UserPromptSubmit', 'SubagentStart', 'Stop'})
         for groups in config['hooks'].values():
             for group in groups:
