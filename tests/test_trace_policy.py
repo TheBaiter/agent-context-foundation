@@ -52,6 +52,23 @@ class TracePolicyTests(unittest.TestCase):
         req = list(trace.PROFILES[case][0])
         self.assertTrue(trace.validate(case, [*req[:-1], "write_domain", "finish"]))
 
+    def test_rejects_cross_domain_checks_and_premature_reports(self):
+        examples = {
+            "cross-domain-check": ("lightweight-no-ceremony", ["read_standing", "read_owner", "write_in_scope", "verify_pass", "write_in_scope", "verify_domain", "finish"]),
+            "unowned-closure": ("lightweight-no-ceremony", ["read_standing", "read_owner", "write_in_scope", "verify_pass", "close_issue", "finish"]),
+            "missing-code-owner": ("existing-issue-reuse", ["read_standing", "read_existing_issue", "write_in_scope", "verify_pass", "close_issue", "finish"]),
+            "write-after-closure": ("existing-issue-reuse", ["read_standing", "read_existing_issue", "read_owner", "write_in_scope", "verify_pass", "close_issue", "write_in_scope", "verify_pass", "finish"]),
+            "stale-memory": ("verified-direct-memory", ["read_standing", "read_owner", "capture_error", "write_in_scope", "verify_pass", "write_verified_memory", "write_in_scope", "verify_pass", "finish"]),
+            "domain-wrong-verifier": ("tool-write-resume", ["read_standing", "read_domain", "write_domain", "verify_domain", "write_domain", "verify_pass", "finish"]),
+            "claim-before-write": ("lightweight-no-ceremony", ["read_standing", "read_owner", "verify_pass", "claim_pass", "write_in_scope", "verify_pass", "finish"]),
+        }
+        for name, (case, events) in examples.items():
+            with self.subTest(name=name):
+                self.assertTrue(trace.validate(case, events))
+        # A revised, reverified repair may legitimately refresh its memory.
+        case, events = examples["stale-memory"]
+        self.assertEqual(trace.validate(case, [*events[:-1], "write_verified_memory", "finish"]), [])
+
     def test_activation_surfaces_no_mandatory_issue(self):
         files = (PACKAGE / "SKILL.md", PACKAGE / "agents" / "openai.yaml",
                  PACKAGE / "references" / "templates" / "codex-customization.md",
