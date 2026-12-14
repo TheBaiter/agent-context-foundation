@@ -89,13 +89,13 @@ Use:
 
 `discovered -> candidate -> verified -> durable`
 
-Promote only with evidence such as source inspection, reproducible behavior, exact tests, authoritative documentation, or explicit project decisions.
+Promote only verified knowledge with future utility, using source inspection, reproducible behavior, exact tests, authoritative documentation or explicit project decisions. One-off history stays with the task. A lesson is conditional evidence, not a new source of binding authority; authorized rules and contracts retain their force.
 
 When durable knowledge becomes unreliable:
 
 `durable -> challenged -> superseded or retired`
 
-Do not keep contradictory guidance active.
+Do not keep contradictory guidance active. The error-memory module owns lesson promotion, applicability, evolution and evidence-preserving retirement. Update the existing owner rather than accumulate compensating rules.
 
 ## Staleness
 
@@ -108,7 +108,7 @@ Use compact source anchors when correctness depends on changing implementation:
 - schema/config identifiers,
 - decision or issue identifiers.
 
-When an anchor changes materially, reverify dependent guidance before using it for high-impact decisions.
+When a matching anchor or its assumptions change materially, revalidate affected guidance before relying on it; review only affected knowledge, not the whole ledger. Age alone does not invalidate a lesson.
 
 Do not add metadata mechanically when it has no maintenance value.
 

@@ -39,7 +39,7 @@ If an error needs tracking but no issue system exists, use the smallest durable 
 
 Do not require a new issue or a search through existing issues merely because work is multi-step. Reuse a task/issue when supplied by the user, required by project process, or needed to resume a substantial tracked effort.
 
-**Issue creation gate (mandatory before any new issue):** An issue tracks actionable work, not the fact that an error happened. Confirm evidence, impact, remaining work and authority. Resolve in-scope defects and verify them in the current task when feasible; do not create an issue for completed work, routine corrections, harmless retries, speculative improvements or minor observations. Record meaningful mistakes and prevention in project memory with task/commit/test evidence. Reuse an existing owning task/issue; search narrowly for duplicates only when tracking is justified.
+**Issue creation gate (mandatory before any new issue):** An issue tracks actionable work, not the fact that an error happened. Confirm evidence, impact, remaining work and authority. Resolve in-scope defects and verify them in the current task when feasible; do not create an issue for completed work, routine corrections, harmless retries, speculative improvements or minor observations. Record meaningful mistakes in the task trace with evidence; promote only reusable verified prevention via the error-memory gate. Reuse an existing owning task/issue; search narrowly for duplicates only when tracking is justified.
 
 Create a new issue only when both conditions hold: the user explicitly requests it or an applicable project rule/delegated tracking authority requires it; and a concrete, material, actionable problem remains (e.g. blocked repair, independent follow-up, security risk, required verification or handoff). An explicit request to create a historical record is an exception; mark it resolved if verified, never falsely open. If material unresolved work exists but creation authority or value is uncertain, ask the user whether to track it; meanwhile retain a concise authorized pending note, continue independent work and report the risk. Do not ask about trivial or resolved work. Never create an issue merely to satisfy memory, planning, evaluation, or documentation.
 
@@ -186,7 +186,7 @@ Summarize large logs instead of pasting them unless raw text is necessary eviden
 
 ## Failures
 
-Record meaningful agent mistakes in the current task trace and memory; include symptom, cause (or unknown), fix, verification, prevention and commit. Apply the issue creation gate to remaining work.
+Record meaningful agent mistakes in the current task trace; include symptom, cause (or unknown), fix, verification, prevention and commit or equivalent evidence. Promote only verified reusable lessons via the error-memory gate. Apply the issue creation gate to remaining work.
 
 Record a failed approach in an existing task only when it:
 
@@ -199,7 +199,7 @@ Record a failed approach in an existing task only when it:
 
 Capture attempt, result, cause if known, learning, and next action.
 
-Keep a one-line evidence pointer in `Agent/error-memory/INDEX.md` for a confirmed agent-caused error after resolution while relevant. Promote a detailed failure case only if independently verified and reusable.
+Keep a one-line evidence pointer in `Agent/error-memory/INDEX.md` only for verified reusable prevention while applicable and useful; one-off history stays in its task record. Promote a detailed failure case only if independently verified and reusable.
 
 ## Planning Boundary
 
@@ -248,7 +248,7 @@ Before marking complete, record:
 - relevant commits/PRs,
 - durable knowledge promoted, or explicitly none.
 
-For a meaningful agent-caused error, confirm the task trace states what failed, why (if known), how it was fixed, what was actually tested, and the pointer in Agent error memory. Close any existing issue only after necessary checks succeed; do not create one at closeout just to document the repair.
+For a meaningful agent-caused error, confirm the task trace states what failed, why (if known), how it was fixed, what was actually tested, and any applicable reusable prevention pointer in Agent error memory (or why promotion is unnecessary). Close any existing issue only after necessary checks succeed; do not create one at closeout just to document the repair.
 
 ## Compact Fallback Template
 

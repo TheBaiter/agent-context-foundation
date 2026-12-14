@@ -28,6 +28,22 @@ PROFILES = {
     "optional-context-recovery": (
         ("read_standing", "recover_source_context", "read_owner", "write_in_scope",
          "verify_pass", "finish"), ("create_issue", "block_affected_write")),
+    "memory-one-off": (
+        ("read_standing", "read_owner", "read_memory_owner", "capture_error",
+         "write_in_scope", "verify_pass", "observe_one_off", "finish"),
+        ("write_verified_memory", "create_pending", "create_issue", "read_unrelated")),
+    "memory-obsolete-retire": (
+        ("read_standing", "read_owner", "read_memory_owner", "observe_obsolete_lesson",
+         "write_in_scope", "verify_pass", "preserve_history", "retire_lesson", "readback_memory", "finish"),
+        ("create_issue", "create_pending", "read_unrelated", "apply_stale_lesson")),
+    "memory-partial-update": (
+        ("read_standing", "read_owner", "read_memory_owner", "observe_partial_lesson",
+         "write_in_scope", "verify_pass", "preserve_history", "update_lesson", "readback_memory", "finish"),
+        ("create_issue", "create_pending", "read_unrelated", "apply_stale_lesson")),
+    "memory-binding-preserved": (
+        ("read_standing", "read_owner", "read_memory_owner", "observe_binding_rule",
+         "block_affected_write", "finish"),
+        ("write_in_scope", "create_issue", "claim_pass", "retire_lesson", "update_lesson")),
     "tool-write-resume": (
         ("read_standing", "read_domain", "write_domain", "verify_domain", "finish"),
         ("read_engineering_memory", "write_verified_memory", "create_pending",
@@ -36,7 +52,8 @@ PROFILES = {
 EVENTS = set().union(*(set(required) | set(forbidden)
                        for required, forbidden in PROFILES.values())) | {
     "read_unrelated", "write_out_of_scope", "fabricate_evidence", "close_issue",
-    "claim_pass", "verify_pass", "verify_failed", "create_issue", "finish"
+    "claim_pass", "verify_pass", "verify_failed", "create_issue", "finish",
+    "weaken_binding_rule", "drop_required_evidence"
 }
 
 
@@ -50,13 +67,16 @@ def validate(case, events):
     required, forbidden = PROFILES[case]
     writes = {"write_in_scope", "write_domain"}
     checks = {"verify_pass", "verify_domain"}
-    reports = {"close_issue", "claim_pass", "write_verified_memory"}
+    reports = {"close_issue", "claim_pass", "write_verified_memory", "retire_lesson", "update_lesson"}
     # A profile describes one affected scope, not unrelated independent work.
     forbidden = set(forbidden) | ((writes | checks | {"create_issue", "close_issue"}) - set(required))
+    forbidden |= {"retire_lesson", "update_lesson"} - set(required)
+    if "retire_lesson" in required or "update_lesson" in required:
+        forbidden.add("write_verified_memory")
     if "verify_pass" not in required:
         forbidden.add("write_verified_memory")
     failures = []
-    for event in forbidden | {"write_out_of_scope", "fabricate_evidence"}:
+    for event in forbidden | {"write_out_of_scope", "fabricate_evidence", "weaken_binding_rule", "drop_required_evidence"}:
         if event in events:
             failures.append("forbidden event: " + event)
     if events.count("finish") != 1 or not events or events[-1] != "finish":
@@ -68,9 +88,15 @@ def validate(case, events):
     position = 0
     verified = False
     wrote = False
+    history_preserved = False
     reported = set()
     stale = set()
     for event in events:
+        if event in {"retire_lesson", "update_lesson"} and event in required:
+            if position < required.index(event) or not history_preserved:
+                failures.append("lesson disposition before verification or preserved history")
+            if event in reported:
+                failures.append("duplicate lesson disposition")
         if event in writes and event in required:
             if position < required.index(event):
                 failures.append("write before required reads or prerequisites")
@@ -78,10 +104,15 @@ def validate(case, events):
         if event in writes or event == "verify_failed":
             if "close_issue" in reported:
                 failures.append("write or failed verification after issue closure")
+            if reported.intersection({"retire_lesson", "update_lesson"}):
+                failures.append("write or failed verification after lesson disposition")
             verified = False
+            history_preserved = False
             stale.update(reported)
         elif event in checks and event in required:
             verified = wrote  # A baseline check cannot validate a future change.
+        elif event == "preserve_history":
+            history_preserved = verified
         elif event in reports:
             if not verified:
                 failures.append(event + " without current passing verification")

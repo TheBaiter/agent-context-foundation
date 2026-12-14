@@ -63,7 +63,7 @@ At least four kinds of checks belong in non-trivial acceptance criteria:
 
 Tests must distinguish **written**, **executed**, **passed**, and **not executed**. A locally unavailable test should be authored where possible, anchored in task/pending evidence with exact command and expected result, and marked for manual execution if required by the project. Do not use GitHub Actions when project policy prohibits them. Never claim production readiness based on source review alone.
 
-Recheck the requested boundary and inspect the final diff; challenge over-restrictions and missing adjacent surfaces. For a meaningful agent-caused regression, record cause and repair evidence in the task; retain a verified `Agent/error-memory/INDEX.md` pointer. Reuse and close any existing issue only on validation; apply the issue gate before any new issue. A detailed memory case is optional and must be verified, not copied from issue history.
+Recheck the requested boundary and inspect the final diff; challenge over-restrictions and missing adjacent surfaces. For a meaningful agent-caused regression, record cause and repair evidence in the task; retain an applicable verified reusable `Agent/error-memory/INDEX.md` pointer via the memory gate. Reuse and close any existing issue only on validation; apply the issue gate before any new issue. A detailed memory case is optional and must be verified, not copied from issue history.
 
 ## 6. Example: guest editor with temporary data
 

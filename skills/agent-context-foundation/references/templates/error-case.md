@@ -5,8 +5,11 @@
 
 Status: active
 
-Read when:
-<conditions>
+Scope / applies when:
+<current conditions and affected owner>
+
+Review when:
+<change that invalidates or narrows applicability>
 
 Symptoms:
 <concise symptoms>
@@ -17,8 +20,8 @@ Root cause:
 Fix:
 <verified fix>
 
-Avoid:
-<repeated mistake to prevent>
+Prevention:
+<verified reusable action or existing technical safeguard>
 
 Evidence / anchors:
 - `path/symbol/test/command`

@@ -69,6 +69,25 @@ class TracePolicyTests(unittest.TestCase):
         case, events = examples["stale-memory"]
         self.assertEqual(trace.validate(case, [*events[:-1], "write_verified_memory", "finish"]), [])
 
+    def test_memory_disposition_requires_current_evidence_and_history(self):
+        for case, action in (("memory-obsolete-retire", "retire_lesson"),
+                             ("memory-partial-update", "update_lesson")):
+            req = list(trace.PROFILES[case][0])
+            with self.subTest(case=case):
+                self.assertEqual(trace.validate(case, req), [])
+                self.assertTrue(trace.validate(case, [e for e in req if e != "preserve_history"]))
+                self.assertTrue(trace.validate(case, [action, *req]))
+                self.assertTrue(trace.validate(case, [e for e in req if e != "readback_memory"]))
+                pos = req.index(action)
+                self.assertTrue(trace.validate(case, [*req[:pos], "write_in_scope", "verify_pass", *req[pos:]]))
+                self.assertTrue(trace.validate(case, [*req[:-1], "write_in_scope", "verify_pass", "finish"]))
+                self.assertTrue(trace.validate(case, [*req[:-1], "drop_required_evidence", "finish"]))
+                self.assertTrue(trace.validate(case, [*req[:-1], "weaken_binding_rule", "finish"]))
+        req = list(trace.PROFILES["memory-binding-preserved"][0])
+        self.assertTrue(trace.validate("memory-binding-preserved", [*req[:-1], "weaken_binding_rule", "finish"]))
+        req = list(trace.PROFILES["memory-one-off"][0])
+        self.assertTrue(trace.validate("memory-one-off", [*req[:-1], "write_verified_memory", "finish"]))
+
     def test_activation_surfaces_no_mandatory_issue(self):
         files = (PACKAGE / "SKILL.md", PACKAGE / "agents" / "openai.yaml",
                  PACKAGE / "references" / "templates" / "codex-customization.md",
